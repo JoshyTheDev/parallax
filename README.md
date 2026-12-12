@@ -6,16 +6,15 @@
 </p>
 
 <p align="center">
-  An independent astronomical research project focused on detecting moving solar system objects<br>
-  and recovering historical asteroid observations through autonomous archival searches.
+  An independent astronomical research project exploring the autonomous detection<br>
+  and recovery of solar system objects in archival survey data.
 </p>
 
 > [!NOTE]
-> Parallax is an ongoing research project. Results are preliminary and have not been independently validated or peer reviewed. Source code release is pending a security and licensing review.
-
+> **Parallax is an ongoing research project**. <br>Source code has no current date for release.
 ---
 
-### Featured observation
+### What Parallax can do
 <p align="center">
   <img src="docs/images/asteroid.gif" alt="Asteroid 764647 moving across four Pan-STARRS1 exposures taken on 13 September 2010" width="43.5%">
   <img src="docs/images/764647-orbit.gif" alt="One orbit of asteroid 764647 around the Sun, with the orbits of Earth and Mars" width="50%">
@@ -35,7 +34,6 @@ The exposures span 52 minutes. The gold circle marks the measured position in th
 764647 is an outer main-belt asteroid with an orbital period of 5.7 years and a JPL orbit condition code of 0. The orbit visualisation marks the 2010 detection, made 1.87 AU from Earth, and the earliest MPC observation, from March 2013.
 
 </details>
-<br>
 
 ---
 
@@ -44,7 +42,6 @@ The exposures span 52 minutes. The gold circle marks the measured position in th
 Large sky surveys repeatedly photograph the sky. Their archives may contain moving objects that were never linked together, as well as earlier observations of subsequently discovered asteroids. Parallax searches these archives continuously and without supervision.
 
 It links moving detections across exposures, checks the original images, identifies known objects and preserves the evidence behind each result. Detection uses explicit geometric and statistical tests rather than machine learning. The current standalone production installation runs within one CPU core and 1 GB of memory.
-<br>
 
 ---
 
@@ -56,7 +53,6 @@ It links moving detections across exposures, checks the original images, identif
 - Known-object identification through SkyBoT and JPL Horizons, including poorly constrained orbits.
 - Historical precovery searches, orbital refits and negative controls.
 - Distributed processing across multiple machines, implemented but not yet commissioned for production.
-<br>
 
 ---
 
@@ -76,7 +72,6 @@ flowchart TD
   <img src="docs/images/science-panel.png" alt="The Parallax science summary, showing search statistics and image-confirmed unidentified candidates" width="100%">
 </p>
 <p align="center"><sub>The Parallax Science interface, showing production data.</sub></p>
-<br>
 
 ---
 
@@ -97,7 +92,7 @@ Production snapshot at **10:29 UTC on 12 December 2026**, after the first 32 hou
 **Potential precoveries.** Pan-STARRS1 recorded these 31 known asteroids between 2009 and 2014, before their earliest MPC observations. Image checks confirm 28, and all 31 are consistent with orbital refits. For 21, the refit rejects positions displaced by 5 arcseconds. Three additional asteroids await the same checks.
 
 **Unidentified candidates.** These 18 single-night tracks pass all current automated validation checks, including image confirmation, a complete search for poorly constrained known objects and an estimated chance-alignment expectation below 0.01 per track. A further 67 tracks with weaker evidence are retained. Across all unidentified tracks, approximately 25 chance alignments are expected. None constitutes a confirmed discovery.
-<br>
+
 
 ---
 
@@ -131,7 +126,6 @@ The 77 successfully processed benchmark field-nights were split by sky position 
 Of the 77 retained tracks, 62 (81%) matched known asteroids. The held-out set required 365 MB of data and 22 minutes of processing. Three additional field-nights failed due to archive timeouts. The sample contains no fast-moving near-Earth objects, so that search profile remains unbenchmarked.
 
 </details>
-<br>
 
 ---
 
@@ -142,7 +136,6 @@ Of the 77 retained tracks, 62 (81%) matched known asteroids. The held-out set re
 - Precovery astrometry still requires independent pixel-level remeasurement.
 - Search completeness has not been established beyond the benchmark described above.
 - Production runs on one machine. Distributed operation has passed controlled tests but is not yet commissioned.
-<br>
 
 ---
 
@@ -156,9 +149,3 @@ Of the 77 retained tracks, 62 (81%) matched known asteroids. The held-out set re
 - **Find_Orb:** Bill Gray (Project Pluto), with the JPL DE430 planetary ephemeris.
 
 The detection animation and candidate thumbnails use Pan-STARRS1 DR2 warp images obtained from MAST, with position markers added by Parallax. The orbit animation was generated from NASA/JPL Horizons positions. The wordmark uses Inter (SIL Open Font License).
-<br>
-
----
-<sub>
-Parallax is under active development. Results are preliminary and have not been peer reviewed. No observations have been submitted to the Minor Planet Center. Source code release is pending a security and licensing review.
-</sub>
