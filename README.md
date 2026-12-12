@@ -58,15 +58,12 @@ It links moving detections across exposures, checks the original images, identif
 
 ### How it works
 
-```mermaid
-flowchart LR
-    A[Survey archives] --> B[Link detections]
-    B --> C[Score candidates]
-    C --> D[Image validation]
-    D --> E[Object matching]
-    E -->|Known| F[Precovery checks]
-    E -->|Unmatched| G[Candidate investigation]
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/parallax-pipeline-dark.svg">
+    <img alt="Parallax detection and validation pipeline" src="docs/images/parallax-pipeline-light.svg" width="100%">
+  </picture>
+</p>
 
 <p align="center">
   <img src="docs/images/science-panel.png" alt="The Parallax science summary, showing search statistics and image-confirmed unidentified candidates" width="100%">
