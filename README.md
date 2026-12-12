@@ -59,13 +59,13 @@ It links moving detections across exposures, checks the original images, identif
 ### How it works
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[Survey archives] --> B[Link detections]
     B --> C[Score candidates]
-    C --> D[Image confirmation]
-    D --> E[Known-object matching]
-    E -->|Known object| F[Precovery checks and orbit refit]
-    E -->|Unmatched| G[Unidentified candidate investigation]
+    C --> D[Image validation]
+    D --> E[Object matching]
+    E -->|Known| F[Precovery checks]
+    E -->|Unmatched| G[Candidate investigation]
 ```
 
 <p align="center">
