@@ -1,0 +1,7 @@
+/* IBM Plex Sans and IBM Plex Mono, self-hosted (latin subset). SIL Open Font License 1.1: see fonts/OFL.txt. */
+@font-face { font-family:"IBM Plex Sans"; font-style:normal; font-weight:400 600; font-display:swap;
+  src:url("../fonts/IBMPlexSans-latin-var.woff2") format("woff2"); }
+@font-face { font-family:"IBM Plex Mono"; font-style:normal; font-weight:400; font-display:swap;
+  src:url("../fonts/IBMPlexMono-latin-400.woff2") format("woff2"); }
+@font-face { font-family:"IBM Plex Mono"; font-style:normal; font-weight:500; font-display:swap;
+  src:url("../fonts/IBMPlexMono-latin-500.woff2") format("woff2"); }

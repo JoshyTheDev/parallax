@@ -1,0 +1,81 @@
+/* Public demonstration additions (demo/overlay). Production tokens and components; nothing is redesigned. */
+:root { --demo-bh:0px; }
+.demo-banner { flex:none; padding:3px var(--s3); background:var(--accent-soft); border-bottom:1px solid var(--accent-dim); color:var(--fg-0); font:var(--fs-xs)/1.4 var(--font-ui); text-align:center; }
+.demo-banner b { font-weight:600; }
+.demo-tag { font:500 10px var(--font-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--fg-2); border:1px solid var(--line-strong); padding:0 4px; margin-left:4px; vertical-align:1px; }
+.demo-note { margin:0; color:var(--fg-1); }
+.demo-ov-btn { flex:none; }
+
+/* Fixed drawers and panels start below the banner and the top bar. */
+.rs, .nw { top:calc(var(--top) + var(--demo-bh)); }
+@media (max-width:1199px) { .list { top:calc(var(--top) + var(--demo-bh)); } }
+.rs.wide { width:min(760px, 100vw); }
+
+/* Blink: fixed renders are stored products; the request-time FITS controls do not apply. */
+.fits-only { display:none !important; }
+
+/* Local sky atlas */
+.demo-atlas { position:relative; overflow:hidden; touch-action:none; }
+.demo-atlas canvas { display:block; position:absolute; inset:0; cursor:grab; }
+.demo-atlas canvas:active { cursor:grabbing; }
+.da-ctl { position:absolute; right:6px; top:20px; display:flex; flex-direction:column; gap:2px; background:var(--overlay); border:1px solid var(--line); }
+.da-ctl .ib { min-width:26px; font-family:var(--font-mono); font-size:var(--fs-xs); }
+.da-read { position:absolute; left:6px; top:4px; font-size:10px; color:var(--fg-2); pointer-events:none; }
+
+/* Demonstration pages (Overview, precoveries, candidates, orbits) reuse the Science panel frame. */
+.demo-pg .nw-body { max-width:1240px; width:100%; margin:0 auto; box-sizing:border-box; }
+.dp-intro h2 { margin:var(--s2) 0 var(--s1); font-size:var(--fs-lg); font-weight:600; }
+.dp-intro p { margin:var(--s1) 0; max-width:92ch; line-height:1.5; }
+.dp-sec { margin-top:var(--s3); }
+.dp-tiles > div[data-go] { cursor:pointer; }
+.dp-tiles > div[data-go]:hover { border-color:var(--accent-dim); }
+.sc-tiles > .cat-confirmed { border-color:var(--line-strong); }
+.dp-cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:var(--s2); }
+.dp-card { display:flex; flex-direction:column; gap:2px; padding:var(--s2) var(--s3); border:1px solid var(--line-strong); border-radius:4px; text-decoration:none; background:transparent; text-align:left; color:var(--fg-0); font:inherit; }
+.dp-card:hover { border-color:var(--accent); }
+.dp-card b { font-weight:600; color:var(--accent); }
+.dp-card span { color:var(--fg-1); font-size:var(--fs-xs); }
+.dp-ex { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:var(--s3); }
+.dp-ex article { border-left:2px solid var(--accent-dim); padding-left:var(--s3); }
+.dp-ex h3, .dp-case h3 { margin:0 0 var(--s1); font-size:var(--fs-md); font-weight:600; display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; }
+.dp-ex p { margin:var(--s1) 0; line-height:1.5; max-width:80ch; }
+.dp-refs { display:flex; flex-wrap:wrap; gap:var(--s3); font-size:var(--fs-xs); }
+.dp-cats { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:var(--s2) var(--s4); margin:0; }
+.dp-cats dt { font-weight:600; } .dp-cats dd { margin:2px 0 0; color:var(--fg-1); line-height:1.45; }
+.dp-list { margin:0; padding-left:var(--s4); line-height:1.5; }
+.dp-def { margin:var(--s1) 0; line-height:1.5; }
+.dp-cases { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:var(--s3); }
+.dp-case { border:1px solid var(--line-strong); border-radius:4px; padding:var(--s2) var(--s3); min-width:0; }
+.dp-case figure { margin:var(--s2) 0; }
+.dp-case img { display:block; max-width:100%; height:auto; image-rendering:pixelated; background:#000; border:1px solid var(--line); }
+.dp-case figcaption { font-size:11px; color:var(--fg-2); margin-top:2px; }
+.dp-pre tr.click, .rs-t tr.click { cursor:pointer; }
+.dp-pre tr.click:hover td, tr.click:hover td { background:var(--bg-2); }
+.dp-detail td { background:var(--bg-0); padding:var(--s2) !important; height:auto !important; white-space:normal !important; }
+tr.dp-hit td, .dp-hit { box-shadow:inset 2px 0 0 var(--accent); }
+.nw-t td { vertical-align:top; }
+.rs-elem svg text, .perf-bars text, .arc-plot text { font:10px var(--font-mono); fill:var(--fg-2); }
+.rs-elem .ref { fill:none; stroke:var(--line-strong); stroke-dasharray:3 3; }
+.rs-elem .sun { fill:var(--accent); }
+.rs-elem .orb { fill:none; stroke:var(--accent); stroke-width:1.2; }
+.perf-bars rect { fill:var(--chart); }
+.rs-traj svg.perf-bars, svg.perf-bars { width:100%; max-width:520px; height:auto; display:block; }
+.arc-plot { width:100%; max-width:720px; height:auto; display:block; }
+.arc-plot .arc { stroke:var(--info); stroke-width:3; stroke-opacity:.6; }
+.arc-plot .pre { fill:var(--accent); }
+.arc-plot g { cursor:pointer; }
+@media (max-width:767px) {
+  .demo-banner { font-size:11px; padding:3px var(--s2); }
+  .demo-pg .nw-body { padding-left:var(--s4); padding-right:var(--s4); }
+  .demo-ov-btn { padding:0 6px; }
+}
+/* Simple view hides the expert drawers' buttons; the overview stays available in both views. */
+:root[data-view="simple"] #open-overview { display:inline-block !important; }
+/* The visit badge counts since the first visit; on a recorded snapshot that is the whole record, so it is not shown. */
+#rs-n { display:none !important; }
+.rs-orb .rs-t, .rs-elem + .rs-t { max-width:560px; }
+.dp-case h3 .cb { white-space:normal; }
+@media (max-width:479px) { .topbar .tb-items { display:none; } }
+
+/* Archive search cannot run in the public demonstration: hide its entry point. */
+#open-search { display: none !important; }

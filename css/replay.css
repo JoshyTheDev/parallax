@@ -1,0 +1,31 @@
+/* Recorded replay controls for the Live Research page (demo/overlay). Production Live tokens and components. */
+.player { display:grid; gap:14px; }
+.player .state-main h3 { font-size:20px; }
+.pl-ctl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.pl-ctl > button { min-width:48px; }
+.pl-play { min-width:96px !important; border-color:var(--accent-dim) !important; color:var(--accent); font-weight:500; }
+.pl-play[aria-pressed="true"] { background:var(--accent-soft); }
+.pl-speed { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-left:auto; }
+.pl-speed .label { margin-right:4px; }
+.pl-speed button { padding:4px 10px; min-height:36px; font:12px var(--font-mono); }
+.pl-speed button[aria-pressed="true"] { border-color:var(--accent); color:var(--fg-0); background:var(--accent-soft); }
+.pl-scrub { display:grid; gap:4px; }
+.pl-scrub input { width:100%; accent-color:var(--accent); margin:0; min-height:28px; }
+.pl-ends { display:flex; justify-content:space-between; font-size:12px; color:var(--fg-2); }
+.pl-ends #pl-pos { color:var(--accent); }
+.pl-cur { border-top:1px solid var(--line); padding-top:10px; min-height:3.2em; }
+.pl-cur small { color:var(--fg-1); }
+.kinds { display:flex; flex-wrap:wrap; gap:4px; margin:4px 0 8px; }
+.kinds button { min-height:32px; padding:3px 8px; font-size:12px; }
+.kinds button span { font-family:var(--font-mono); color:var(--fg-2); margin-left:2px; }
+.kinds button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); }
+#charts rect.col.future { opacity:.3; }
+#charts .playhead { stroke:var(--accent); stroke-width:1.5; }
+.replay .facts { margin:0; }
+.pair small { color:var(--fg-2); }
+@media (max-width:599px) { .pl-speed { margin-left:0; } .player .state-main h3 { font-size:17px; } }
+#events article, .evlist article { grid-template-columns:96px 1fr; }
+.evlist article { display:grid; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); }
+.evlist time { font:12px/1.6 var(--font-mono); color:var(--fg-1); }
+.evlist time small, #events time small { display:block; font-size:11px; color:var(--fg-2); }
+.evlist article > div small, #events article > div small { display:block; color:var(--fg-1); }
