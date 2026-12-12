@@ -12,6 +12,10 @@
 
 > [!NOTE]
 > **Parallax is an ongoing research project**. <br>Source code has no current date for release.
+
+> [!TIP]
+> **[Try the Parallax demo](https://joshythedev.github.io/parallax/)**. Explore the real interface with a recorded research run from 12 December 2026: the live research feed, candidate objects, the asteroid 764647 precovery evidence, and the orbit and observation viewers. The demo is read-only and is not connected to the live system.
+
 ---
 
 ### What Parallax can do
