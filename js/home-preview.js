@@ -26,4 +26,3 @@ if (still) document.documentElement.dataset.motion = 'reduce';
   if ($('.hw')) new Story($('.hw'), { still });
   mountEvidence(document, { still });
 })();
-
