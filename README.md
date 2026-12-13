@@ -11,31 +11,31 @@
 </p>
 
 > [!NOTE]
-> **Parallax is an ongoing research project**. <br>Source code has no current date for release.
+> **Parallax is an ongoing research project.** This repository hosts the project overview and public demo. The application source code is currently private, with no scheduled release date.
 
 > [!TIP]
-> **[Try the Parallax demo](https://joshythedev.github.io/parallax/)**. Explore the real interface with a recorded research run from 12 December 2026: the live research feed, candidate objects, the asteroid 764647 precovery evidence, and the orbit and observation viewers. The demo is read-only and is not connected to the live system.
+> **[Try the Parallax demo](https://joshythedev.github.io/parallax/)**. Explore the real interface with a recorded research run from 12 December 2026: the live research feed, candidate objects, the asteroid 764647 potential precovery case, and the orbit and observation viewers. The demo is read-only and is not connected to the live system.
 
 ---
 
 ### What Parallax can do
 <p align="center">
-  <img src="docs/images/asteroid.gif" alt="Asteroid 764647 moving across four Pan-STARRS1 exposures taken on 13 September 2010" width="43.5%">
+  <img src="docs/images/asteroid.gif" alt="Four Pan-STARRS1 exposures of asteroid 764647 from 13 September 2010, with the first marked as excluded" width="43.5%">
   <img src="docs/images/764647-orbit.gif" alt="One orbit of asteroid 764647 around the Sun, with the orbits of Earth and Mars" width="50%">
 </p>
 
-**Asteroid 764647 (2013 EH178)**, recovered by Parallax in four Pan-STARRS1 exposures from 13 September 2010 (left). The right-hand panel shows its orbit, drawn from NASA/JPL Horizons. The detections predate the earliest observation held by the Minor Planet Center (MPC) by approximately two and a half years. They represent a **potential precovery**, pending independent validation and submission.
+**Asteroid 764647 (2013 EH178)** appears in four Pan-STARRS1 exposures from 13 September 2010. The timing audit retained **three observations** and excluded the first exposure because a detector mask flag crosses the source footprint. The animation shows that frame for context and marks it as excluded. The three retained observations precede the earliest public Minor Planet Center (MPC) record by about two and a half years. They support a **potential precovery** of a known asteroid.
 
 <details>
 <summary><b>About this observation</b></summary>
 
-The exposures span 52 minutes. The gold circle marks the measured position in the current frame; grey circles mark positions in the other frames. Three complementary checks support the potential precovery:
+The four exposures span about 52 minutes. The gold circle marks the position in the current frame and grey circles mark positions in the other frames. The first exposure remains diagnostic only.
 
-- The positions agree with the JPL prediction at all four epochs.
-- The source is present in the original pixels, with signal-to-noise ratios of 7.7–22.7 and no detected stationary counterpart.
-- A single orbit fits the 91 MPC observations and the 2010 positions, with residuals within 0.1 arcseconds for the recovered positions.
+- The three retained positions were independently remeasured against Gaia reference stars.
+- The orbital checks used corrected UTC epochs, 34 seconds earlier than the original Pan-STARRS1 TAI values for this night. A fit to the 91 public MPC observations predicts the withheld 2010 positions. JPL Horizons also agrees at the corrected epochs.
+- A joint fit retains all 91 MPC observations and the three new measurements, with residuals of about 0.03–0.07 arcseconds for the retained 2010 positions.
 
-764647 is an outer main-belt asteroid with an orbital period of 5.7 years and a JPL orbit condition code of 0. The orbit visualisation marks the 2010 detection, made 1.87 AU from Earth, and the earliest MPC observation, from March 2013.
+The orbit animation shows the known orbit from NASA/JPL Horizons and marks the two observation dates. The case awaits external scientific review. The observations have not been submitted to the MPC.
 
 </details>
 
@@ -70,15 +70,17 @@ It links moving detections across exposures, checks the original images, identif
 </p>
 
 <p align="center">
-  <img src="docs/images/science-panel.png" alt="The Parallax science summary, showing search statistics and image-confirmed unidentified candidates" width="100%">
+  <img src="docs/images/science-panel.png" alt="Historical Parallax Science interface with pre-audit search statistics and candidate classifications" width="100%">
 </p>
-<p align="center"><sub>The Parallax Science interface, showing production data.</sub></p>
+<p align="center"><sub>Historical Science interface from 12 December 2026, before the Pan-STARRS1 timing correction. The screenshot preserves the original counts, classifications and time labels.</sub></p>
 
 ---
 
-### Preliminary results
+### Historical results and timestamp revalidation
 
-Production snapshot at **10:29 UTC on 12 December 2026**, after the first 32 hours of operation.
+Earlier Parallax runs interpreted Pan-STARRS1 DR2 catalogue and warp timestamps in International Atomic Time (TAI) as UTC. The affected epochs were 34 or 35 seconds late, depending on the observation date. This can affect comparisons with predicted positions, asteroid identifications and orbit fits. ZTF and MPC observations already expressed in UTC did not require this correction. See the [MAST timing FAQ](https://outerspace.stsci.edu/pages/viewpage.action?pageId=442401391).
+
+The table records the **historical production snapshot at 10:29 UTC on 12 December 2026**, after the first 32 hours of operation. The classifications and automated checks reflect the original processing.
 
 | Measure | Result |
 |---|---:|
@@ -90,14 +92,15 @@ Production snapshot at **10:29 UTC on 12 December 2026**, after the first 32 hou
 | Credible unidentified candidates | 18 |
 | Confirmed discoveries | 0 |
 
-**Potential precoveries.** Pan-STARRS1 recorded these 31 known asteroids between 2009 and 2014, before their earliest MPC observations. Image checks confirm 28, and all 31 are consistent with orbital refits. For 21, the refit rejects positions displaced by 5 arcseconds. Three additional asteroids await the same checks.
+The historical potential-precovery count covers the 31 entries that had completed the automated checks. The screenshot also includes three entries still awaiting those checks. The historical unidentified candidates were single-night tracks.
 
-**Unidentified candidates.** These 18 single-night tracks pass all current automated validation checks, including image confirmation, a complete search for poorly constrained known objects and an estimated chance-alignment expectation below 0.01 per track. A further 67 tracks with weaker evidence are retained. Across all unidentified tracks, approximately 25 chance alignments are expected. None constitutes a confirmed discovery.
-
+**Corrected-time audit.** The frozen audit identified 946 affected Pan-STARRS1 tracklet records and 3,451 measurement entries, including overlapping records. The interim audit snapshot from 13 December 2026 at 00:18 UTC records 162 identity checks with a resolved disposition, 783 pending and one inconclusive. It also records 32 orbit-consistent potential-precovery refits, of which four could not discriminate against displaced controls. These figures describe separate checks on the audited records. The demo and historical snapshot retain earlier results. No discoveries have been confirmed.
 
 ---
 
 ### Performance
+
+These historical benchmarks used the original Pan-STARRS1 time interpretation. The ephemeris-based labels and recovery rates await a corrected-time benchmark.
 
 Catalogue-first and image-first searches were compared on the same 11 Pan-STARRS1 field-nights containing 12 reference asteroids.
 
@@ -133,8 +136,8 @@ Of the 77 retained tracks, 62 (81%) matched known asteroids. The held-out set re
 ### Limitations
 
 - Unidentified candidates are single-night tracks and remain unconfirmed.
-- Potential precoveries have not been submitted to or accepted by the MPC. For five of the 31, the orbit refit cannot discriminate between the recovered and displaced positions.
-- Precovery astrometry still requires independent pixel-level remeasurement.
+- Potential precoveries have not been submitted to or accepted by the MPC. Orbit consistency alone does not establish a precovery.
+- Case-level astrometry and scientific review remain necessary before reporting potential precoveries.
 - Search completeness has not been established beyond the benchmark described above.
 - Production runs on one machine. Distributed operation has passed controlled tests but is not yet commissioned.
 
