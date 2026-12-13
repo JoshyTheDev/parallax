@@ -7,7 +7,7 @@ import { Blink } from './blink.js';
 import { Research } from './research.js';
 import { Science } from './science.js';
 import { Demo } from './demo.js';
-const mapUrl = u => window.ParallaxDemo?.mapUrl(u) ?? u;
+const mapUrl = u => window.ParallaxDemo ? window.ParallaxDemo.mapUrl(u) : u;
 const DEMO_NOTE = 'Not available in the public demonstration.';
 
 const $ = id => document.getElementById(id);
@@ -298,6 +298,7 @@ function trackletView(t, g, detailErr) {
     t.history.slice().sort((a, b) => b.created - a.created).map(x => `<tr><td>${esc(new Date(x.created * 1000).toISOString().replace('T', ' ').slice(0, 19))}</td><td style="text-align:left">${F.badge(x.classification)}</td></tr>`).join('')}</tbody></table>`, false, 'hist');
   h += provenanceView(M, g);
   if (t.gif && mapUrl(t.gif)) h += sec('Replay GIF', 'recorded render', `<div class="gif"><img src="${esc(mapUrl(t.gif))}" alt="Recorded replay of ${esc(t.id)}" loading="lazy" onerror="this.parentNode.replaceWith(Object.assign(document.createElement('p'),{className:'note',textContent:'This image is not included in the public demonstration. Recorded measurements remain available.'}))"><p class="note">Derived from ZTF science images (Zwicky Transient Facility), obtained from NASA/IPAC IRSA. Observation times are as recorded. Acknowledgement and citations: Masci et al. 2019, PASP 131, 018003; Bellm et al. 2019, PASP 131, 018002; Graham et al. 2019, PASP 131, 078001.</p></div>`, false, 'gif');
+  else if (t.gif) h += sec('Replay GIF', '', '<p class="note">This image is not included in the public demonstration. Recorded measurements remain available.</p>', false, 'gif');
   h += sec('Export', '', `<p class="note">Exports, FITS stamps, ADES files and investigation requests are not available in the public demonstration.</p>${g?.manifest_url ? `<div class="exp"><a href="${esc(mapUrl(g.manifest_url))}" target="_blank" rel="noopener">manifest.json</a></div>` : ''}`, false, 'exp');
   return h;
 }
