@@ -1,5 +1,5 @@
 // Homepage background: a slowly drifting mosaic of recorded telescope exposures.
-// Hover replays a tile without adding controls or intercepting clicks.
+// Mouse hover replays a tile. Devices without hover replay one visible tile at a time.
 //
 // Imagery: data/api/mosaic.json (stored ZTF cutouts of known-asteroid tracklets, one sequence per field) plus the
 // 764647 Pan-STARRS1 sequence from data/api/inspect/. Each tile is one tracklet; inspecting it plays that tracklet's
@@ -19,6 +19,8 @@ export class Backdrop {
     Object.assign(this, { hero, still, bg: hero.querySelector('.hb'), move: hero.querySelector('.hb-move'),
       grid: hero.querySelector('.hb-grid'), btn: hero.querySelector('#hb-pause') });
     this.off = 0; this.v = still ? 0 : SPEED; this.vt = this.v; this.m = [0, 0]; this.mt = [0, 0];
+    this.touch = matchMedia('(hover: none)');
+    this.autoAt = 0;
     this.init();
   }
 
@@ -105,6 +107,10 @@ export class Backdrop {
     this.m[0] += (this.mt[0] - this.m[0]) * k; this.m[1] += (this.mt[1] - this.m[1]) * k;
     if (Math.abs(this.mt[0] - this.m[0]) + Math.abs(this.mt[1] - this.m[1]) < .02) this.m = [...this.mt];
     this.paint();
+    if (this.touch.matches && !this.paused && t >= this.autoAt) {
+      this.autoAt = t + 4200;
+      this.playVisibleTile();
+    }
     this.raf = requestAnimationFrame(tt => this.frame(tt));
   }
 
@@ -121,7 +127,7 @@ export class Backdrop {
       }
       if (!next) this.mt = [(.5 - e.clientX / innerWidth) * 10, (.5 - e.clientY / innerHeight) * 6];
     }, { passive: true });
-    this.hero.addEventListener('pointerleave', () => this.release());
+    this.hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') this.release(); });
     addEventListener('scroll', () => {
       this.release();
       if (!this.raf) this.paint();
@@ -129,6 +135,7 @@ export class Backdrop {
     this.btn.addEventListener('click', () => {
       this.paused = !this.paused;
       this.release();
+      this.autoAt = 0;
       this.btn.setAttribute('aria-pressed', String(this.paused));
       const label = this.paused ? 'Resume background motion' : 'Pause background motion';
       this.btn.setAttribute('aria-label', label);
@@ -137,7 +144,29 @@ export class Backdrop {
     if (this.still) this.btn.hidden = true;
   }
 
-  activate(el) {
+  playVisibleTile() {
+    const hero = this.hero.getBoundingClientRect();
+    const top = Math.max(72, hero.top), bottom = Math.min(innerHeight, hero.bottom);
+    if (bottom - top < 120) return;
+    // Prefer tiles near the top of the hero, where the exposure changes are easiest to see.
+    const x = innerWidth * .7, y = top + (bottom - top) * .27;
+    let pick, best = Infinity;
+    for (const tile of this.grid.querySelectorAll('.hb-t')) {
+      const id = Number(tile.dataset.s);
+      if (!this.sets[id].play) continue;
+      const b = tile.getBoundingClientRect();
+      const cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2;
+      if (cx < 30 || cx > innerWidth - 30 || cy < top + 24 || cy > bottom - 40) continue;
+      const distance = Math.hypot(cx - x, cy - y) + (id === this.lastAutoSet ? innerWidth + innerHeight : 0);
+      if (distance < best) { pick = tile; best = distance; }
+    }
+    if (!pick || this.cur?.el === pick) return;
+    this.release();
+    this.lastAutoSet = Number(pick.dataset.s);
+    this.activate(pick, true);
+  }
+
+  activate(el, automatic = false) {
     const set = this.sets[+el.dataset.s], img = el.querySelector('img');
     const mk = document.createElement('i'); mk.className = 'hb-mk'; el.append(mk);
     const trk = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); trk.setAttribute('class', 'hb-trk');
@@ -149,7 +178,7 @@ export class Backdrop {
     this.mark();
     el.classList.add('on', 'fr');
     c.reframe = setTimeout(() => el.classList.remove('fr'), 500);
-    this.vt = 0;
+    if (!automatic) this.vt = 0;
     c.play = setInterval(() => {
       if (!this.live() || this.cur !== c) return;
       const nk = (c.k + 1) % set.frames.length, f = set.frames[nk];
