@@ -19,37 +19,39 @@
 <link rel="stylesheet" href="css/live.css">
 <link rel="stylesheet" href="css/demo.css">
 <link rel="stylesheet" href="css/replay.css">
+<link rel="stylesheet" href="css/workstation.css">
+<link rel="stylesheet" href="css/art.css">
 <script defer src="js/live.js"></script>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site-chrome.js"></script>
 </head>
 <body>
+<script src="js/shell.js"></script>
 <div class="demo-banner" role="note"><b>Public demonstration</b> · recorded research data from 12 December 2026 · read-only · not connected to live production.</div>
-<header><div class="wrap bar"><a href="index.html#overview" class="brand logo" aria-label="Parallax demonstration overview"><img class="on-dark" src="brand/parallax-wordmark-compact-dark.svg" alt="" height="18"><img class="on-light" src="brand/parallax-wordmark-compact-light.svg" alt="" height="18"></a><nav><a href="index.html#overview">Overview</a><a href="index.html"><span class="simple-only">Sky map</span><span class="adv-only">Workspace</span></a><a class="adv-only" href="index.html#science">Science</a><a href="live.html" aria-current="page">Live Research</a></nav><div class="view-switch" role="group" aria-label="Level of detail" title="Choose how much scientific detail to show"><button type="button" data-view-set="simple" aria-pressed="true">Simple</button><button type="button" data-view-set="advanced" aria-pressed="false">Advanced</button></div><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button></div></header>
+<header><div class="wrap bar"><a href="research.html#overview" class="brand logo" aria-label="Parallax demonstration overview"><img class="on-dark" src="brand/parallax-wordmark-compact-dark.svg" alt="" height="18"><img class="on-light" src="brand/parallax-wordmark-compact-light.svg" alt="" height="18"></a><nav><a href="research.html#overview">Overview</a><a href="research.html#ws"><span class="simple-only">Sky map</span><span class="adv-only">Workspace</span></a><a class="adv-only" href="research.html#science">Science</a><a href="live.html" aria-current="page">Live Research</a></nav><div class="view-switch" role="group" aria-label="Level of detail" title="Choose how much scientific detail to show"><button type="button" data-view-set="simple" aria-pressed="true">Simple</button><button type="button" data-view-set="advanced" aria-pressed="false">Advanced</button></div><button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button></div></header>
 <main class="wrap">
-<div class="heading"><h1>Live Research <span class="demo-tag">recorded replay</span></h1><span id="sync" role="status">Loading the recorded replay…</span></div>
-<p class="lede simple-only">A replay of what Parallax recorded on 12 December 2026. Parallax searches old sky-survey images for moving objects such as asteroids, and checks what it finds against the catalogues of known asteroids. Press play to step through the day.</p>
+<div class="heading"><h1>Session replay</h1><span id="sync" role="status">Loading the recorded replay…</span></div>
 <div id="now" class="now replay" role="region" aria-label="Recorded replay"><p>Reading the recorded events…</p></div>
 <div class="jump adv-only"><a href="#record">Results</a><a href="#survey">Survey</a><a href="#validation">Precovery and validation</a><a href="#orbits">Orbits</a><a href="#scheduler">Scheduler</a><a href="#activity">Activity</a></div>
 <div class="layout">
 <div>
-<section id="record"><div class="line"><h2><span class="simple-only">What Parallax had found</span><span class="adv-only">Scientific record</span></h2><a class="adv-only" href="index.html#science">Inspect results ↗</a></div>
-<p class="lede simple-only">Running totals at the replay time. Candidates and possible earlier sightings are preliminary and not confirmed.</p>
+<section id="record"><div class="line"><h2>Record at replay time</h2><a class="adv-only" href="research.html#science">Inspect results ↗</a></div>
 <div id="stats"></div>
 <details class="adv-only"><summary>Definitions and limits</summary><div id="defs"></div></details>
 </section>
 <section id="survey" class="adv-only"><div class="line"><h2>Survey processing</h2><span class="label">field-nights · recorded</span></div><div id="p-survey"></div></section>
-<section id="validation" class="adv-only"><div class="line"><h2>Historical precovery and candidate validation</h2><a href="index.html#precovery">Precoveries ↗</a></div><div id="p-valid"></div></section>
-<section id="orbits" class="adv-only"><div class="line"><h2>Orbit fitting</h2><a href="index.html#orbits">Orbits ↗</a></div><div id="p-orbit"></div></section>
-<section id="scheduler"><div class="line"><h2><span class="simple-only">Research checks</span><span class="adv-only">Research scheduler</span></h2><span class="label">recorded runs · UTC</span></div><div id="p-sched"></div></section>
+<section id="validation" class="adv-only"><div class="line"><h2>Historical precovery and candidate validation</h2><a href="research.html#precovery">Precoveries ↗</a></div><div id="p-valid"></div></section>
+<section id="orbits" class="adv-only"><div class="line"><h2>Orbit fitting</h2><a href="research.html#orbits">Orbits ↗</a></div><div id="p-orbit"></div></section>
+<section id="scheduler"><div class="line"><h2>Research scheduler</h2><span class="label">recorded runs · UTC</span></div><div id="p-sched"></div></section>
 <section class="adv-only"><div class="line"><h2>Activity per hour</h2><span class="label">recorded window · UTC</span></div><div id="charts"></div></section>
 </div>
 <aside>
-<section id="activity"><div class="line"><h2><span class="simple-only">Recent activity</span><span class="adv-only">Activity</span></h2><span class="label">Newest first · UTC</span></div>
-<p class="lede simple-only">The steps Parallax recorded up to the replay time, newest first.</p>
+<section id="activity"><div class="line"><h2>Activity</h2><span class="label">Newest first · UTC</span></div>
 <div id="kinds" class="kinds" role="group" aria-label="Filter events by kind"></div>
 <div id="events"></div><button id="more" type="button" hidden>Show earlier events</button></section>
 </aside>
 </div>
-<footer>Parallax &nbsp; / &nbsp; Archival moving-object research &nbsp; · &nbsp; Public demonstration, recorded data &nbsp; · &nbsp; All times UTC</footer>
+
 </main>
 </body>
 </html>

@@ -1,0 +1,215 @@
+{
+  "frames": [
+    {
+      "epoch": 0,
+      "aligned": "img/registered/764647-0.png",
+      "original": "img/inspect/764647-2010-0.png",
+      "utc": "2010-09-13T10:59:41Z",
+      "positions": [
+        {
+          "epoch": 0,
+          "x": 91.76,
+          "y": 100.99
+        },
+        {
+          "epoch": 1,
+          "x": 119.18,
+          "y": 121.63
+        },
+        {
+          "epoch": 2,
+          "x": 150.94,
+          "y": 146.7
+        },
+        {
+          "epoch": 3,
+          "x": 179.03,
+          "y": 168.1
+        }
+      ],
+      "original_positions": [
+        {
+          "epoch": 0,
+          "x": 91.75,
+          "y": 100.96
+        },
+        {
+          "epoch": 1,
+          "x": 119.18,
+          "y": 121.62
+        },
+        {
+          "epoch": 2,
+          "x": 150.94,
+          "y": 146.71
+        },
+        {
+          "epoch": 3,
+          "x": 179.04,
+          "y": 168.13
+        }
+      ],
+      "flagged": true,
+      "valid_fraction": 0.9061728395061729
+    },
+    {
+      "epoch": 1,
+      "aligned": "img/registered/764647-1.png",
+      "original": "img/inspect/764647-2010-1.png",
+      "utc": "2010-09-13T11:16:04Z",
+      "positions": [
+        {
+          "epoch": 0,
+          "x": 91.76,
+          "y": 100.99
+        },
+        {
+          "epoch": 1,
+          "x": 119.18,
+          "y": 121.63
+        },
+        {
+          "epoch": 2,
+          "x": 150.94,
+          "y": 146.7
+        },
+        {
+          "epoch": 3,
+          "x": 179.03,
+          "y": 168.1
+        }
+      ],
+      "original_positions": [
+        {
+          "epoch": 0,
+          "x": 91.75,
+          "y": 100.96
+        },
+        {
+          "epoch": 1,
+          "x": 119.18,
+          "y": 121.62
+        },
+        {
+          "epoch": 2,
+          "x": 150.94,
+          "y": 146.71
+        },
+        {
+          "epoch": 3,
+          "x": 179.04,
+          "y": 168.13
+        }
+      ],
+      "flagged": false,
+      "valid_fraction": 0.902633744855967
+    },
+    {
+      "epoch": 2,
+      "aligned": "img/registered/764647-2.png",
+      "original": "img/inspect/764647-2010-2.png",
+      "utc": "2010-09-13T11:35:21Z",
+      "positions": [
+        {
+          "epoch": 0,
+          "x": 91.76,
+          "y": 100.99
+        },
+        {
+          "epoch": 1,
+          "x": 119.18,
+          "y": 121.63
+        },
+        {
+          "epoch": 2,
+          "x": 150.94,
+          "y": 146.7
+        },
+        {
+          "epoch": 3,
+          "x": 179.03,
+          "y": 168.1
+        }
+      ],
+      "original_positions": [
+        {
+          "epoch": 0,
+          "x": 91.75,
+          "y": 100.96
+        },
+        {
+          "epoch": 1,
+          "x": 119.18,
+          "y": 121.62
+        },
+        {
+          "epoch": 2,
+          "x": 150.94,
+          "y": 146.71
+        },
+        {
+          "epoch": 3,
+          "x": 179.04,
+          "y": 168.13
+        }
+      ],
+      "flagged": false,
+      "valid_fraction": 0.9038408779149519
+    },
+    {
+      "epoch": 3,
+      "aligned": "img/registered/764647-3.png",
+      "original": "img/inspect/764647-2010-3.png",
+      "utc": "2010-09-13T11:52:09Z",
+      "positions": [
+        {
+          "epoch": 0,
+          "x": 91.76,
+          "y": 100.99
+        },
+        {
+          "epoch": 1,
+          "x": 119.18,
+          "y": 121.63
+        },
+        {
+          "epoch": 2,
+          "x": 150.94,
+          "y": 146.7
+        },
+        {
+          "epoch": 3,
+          "x": 179.03,
+          "y": 168.1
+        }
+      ],
+      "original_positions": [
+        {
+          "epoch": 0,
+          "x": 91.75,
+          "y": 100.96
+        },
+        {
+          "epoch": 1,
+          "x": 119.18,
+          "y": 121.62
+        },
+        {
+          "epoch": 2,
+          "x": 150.94,
+          "y": 146.71
+        },
+        {
+          "epoch": 3,
+          "x": 179.04,
+          "y": 168.13
+        }
+      ],
+      "flagged": false,
+      "valid_fraction": 0.9022633744855967
+    }
+  ],
+  "width": 270,
+  "height": 270,
+  "method": "North-up, east-left TAN; 0.25 arcsec/pixel; bilinear inverse WCS sampling; common linear 0.5–99.8 percentile stretch. Invalid samples transparent; no inpainting. Original detector artefacts retained."
+}

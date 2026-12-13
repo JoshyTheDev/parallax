@@ -11,6 +11,14 @@
   // Production routes that are not published. Named without their prefix so the published text carries no route.
   const UNPUBLISHED = new Set(['network', 'surveys', 'export', 'validation', 'coverage', 'search']);
   const UNPUBLISHED_RESEARCH = new Set(['ades', 'commissioning', 'evidence', 'investigate', 'historical']);
+  // The public snapshot includes five selected replay GIFs. Other records retain their measurements.
+  const replayImages = new Set([
+    'data/evidence/9f9ba9b4cec3fece869a/track-3.gif',
+    'data/evidence/b8845407008f5914c0ba/track-1.gif',
+    'data/evidence/bb10076050d9c4d761c8/track-4.gif',
+    'data/evidence/e107f0adcfeb3d75aa99/track-2.gif',
+    'data/evidence/e81c99f67a5e2a9b24f7/track-2.gif',
+  ]);
   const nativeFetch = window.fetch.bind(window);
 
   const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
@@ -48,6 +56,7 @@
     if (!s) return url;
     if (isUnpublished(s.p)) return null;
     const f = dataFile(s.p);
+    if (f?.startsWith('data/evidence/') && f.endsWith('.gif') && !replayImages.has(f)) return null;
     return f ? new URL(f, BASE).href.slice(BASE.href.length) : url;
   }
 

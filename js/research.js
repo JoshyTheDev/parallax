@@ -126,7 +126,7 @@ export class Research {
     const jds = regs.flatMap(g => [g.jd_start, g.jd_end]).filter(F.fin);
     const sm = d.summary || {};
     this.covSum = sm;
-    let h = `<h4 class="rs-h">Sky coverage (server regions)</h4><div id="cov-sum">${this.covSumHtml(sm, null)}</div>`;
+    let h = `<h1 class="research-title">Search coverage</h1><p class="research-finding">Explore the sky regions searched in this recorded run. Coverage is an estimate from recorded image footprints, not a completeness claim.</p><h4 class="rs-h">Recorded sky coverage</h4><div id="cov-sum">${this.covSumHtml(sm, null)}</div>`;
     return this.coverageRest(h, d, regs, jds);
   }
   covSumHtml(sm, jd) {
@@ -292,7 +292,9 @@ export class Research {
     const ev = list(res.evidence);
     if (ev.length) h += `<h4 class="rs-h">Image evidence</h4><div class="rs-ev">${ev.map(e => {
       const a = e.archive || {};
-      return `<figure>${e.png ? `<a href="${esc(e.png)}" target="_blank" rel="noopener"><img src="${esc(e.png)}" alt="Archival cutout for target ${esc(res.target_identity ?? x.target_id)}" loading="lazy"></a>` : ''}<figcaption class="mono">${esc(a.obsdate ?? '')}${a.filtercode ? ` · ${esc(a.filtercode)}` : ''}${a.exptime ? ` · ${esc(a.exptime)} s` : ''}${a.seeing ? ` · seeing ${F.num(+a.seeing, 2)}″` : ''}${a.maglimit ? ` · lim ${F.num(+a.maglimit, 2)}` : ''}${a.field ? `<br>field ${esc(a.field)} ccd ${esc(a.ccdid ?? DASH)} q ${esc(a.qid ?? DASH)}` : ''}</figcaption><div class="exp">${e.png ? `<a href="${esc(e.png)}" target="_blank" rel="noopener">PNG</a>` : ''}${e.fits ? `<a href="${esc(e.fits)}" download>FITS cutout</a>` : ''}${e.source_url ? `<a href="${esc(e.source_url)}" target="_blank" rel="noopener">archive source</a>` : ''}</div></figure>`;
+      const mapped = window.ParallaxDemo?.mapUrl(e.png);
+      const png = mapped && String(mapped).startsWith('data/') ? mapped : null;
+      return `<figure>${png ? `<a href="${esc(png)}" target="_blank" rel="noopener"><img src="${esc(png)}" alt="Archival cutout for target ${esc(res.target_identity ?? x.target_id)}" loading="lazy"></a>` : '<p class="rs-note">Image not included in the public demonstration; recorded measurements are retained.</p>'}<figcaption class="mono">${esc(a.obsdate ?? '')}${a.filtercode ? ` · ${esc(a.filtercode)}` : ''}${a.exptime ? ` · ${esc(a.exptime)} s` : ''}${a.seeing ? ` · seeing ${F.num(+a.seeing, 2)}″` : ''}${a.maglimit ? ` · lim ${F.num(+a.maglimit, 2)}` : ''}${a.field ? `<br>field ${esc(a.field)} ccd ${esc(a.ccdid ?? DASH)} q ${esc(a.qid ?? DASH)}` : ''}</figcaption><div class="exp">${png ? `<a href="${esc(png)}" target="_blank" rel="noopener">PNG</a>` : ''}${e.source_url ? `<a href="${esc(e.source_url)}" target="_blank" rel="noopener">archive source</a>` : ''}</div></figure>`;
     }).join('')}</div>`;
     else if (res.evidence != null) h += `<h4 class="rs-h">Evidence</h4>${this.anyView(res.evidence)}`;
     return h + raw(x, 'raw investigation JSON') + '</section>';
