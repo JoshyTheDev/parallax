@@ -36,7 +36,7 @@ let shownIdx = null, lastPaint = 0, lastFrame = 0, raf = 0, byKind = {};
 function href(ref) {
   if (!ref?.id) return null;
   const id = encodeURIComponent(ref.id);
-  return { tracklet: `index.html#t=${id}`, group: `index.html#g=${id}`, investigation: `index.html#inv=${id}`, association: `index.html#assoc=${id}`, object: `index.html#precovery=${id}`, case: `index.html#precovery=${id}` }[ref.type] || null;
+  return { tracklet: `research.html#t=${id}`, group: `research.html#g=${id}`, investigation: `research.html#inv=${id}`, association: `research.html#assoc=${id}`, object: `research.html#precovery=${id}`, case: `research.html#precovery=${id}` }[ref.type] || null;
 }
 const refLabel = r => ({ tracklet: 'tracklet', group: 'field', investigation: 'investigation', association: 'association', object: 'object', case: 'case' }[r.type] || r.type);
 const statsAt = i => (i < 0 ? D.initial : E[i].stats) || {};
@@ -52,12 +52,12 @@ function buildPlayer() {
       <h3 id="pl-clock" class="mono">—</h3>
       <p class="explain" id="pl-note"></p></div>
     <div class="pl-ctl">
-      <button type="button" id="pl-prev" title="Previous recorded event (←)">‹ Previous event</button>
+      <button type="button" id="pl-prev" title="Previous recorded event (←)">‹ Previous</button>
       <button type="button" id="pl-play" class="pl-play" aria-pressed="false" title="Play or pause (Space)">Play</button>
-      <button type="button" id="pl-next" title="Next recorded event (→)">Next event ›</button>
-      <div class="pl-speed" role="group" aria-label="Demonstration clock speed"><span class="label">Demonstration clock speed</span>${SPEEDS.map(s => `<button type="button" data-speed="${s}" aria-pressed="${s === speed}">${s}×</button>`).join('')}</div>
+      <button type="button" id="pl-next" title="Next recorded event (→)">Next ›</button>
+      <div class="pl-speed" role="group" aria-label="Demonstration clock speed"><span class="label">Speed</span>${SPEEDS.map(s => `<button type="button" data-speed="${s}" aria-pressed="${s === speed}">${s}×</button>`).join('')}</div>
     </div>
-    <label class="pl-scrub"><span class="label">Recorded time</span><input type="range" id="pl-range" min="${t0}" max="${t1}" step="1" value="${t}" aria-label="Replay position, recorded time UTC"><span class="pl-ends mono"><span>${hms(t0)}</span><span id="pl-pos"></span><span>${hms(t1)} UTC</span></span></label>
+    <label class="pl-scrub"><input type="range" id="pl-range" min="${t0}" max="${t1}" step="1" value="${t}" aria-label="Replay position, recorded time UTC"><span class="pl-ends mono"><span>${hms(t0)}</span><span id="pl-pos"></span><span>${hms(t1)} UTC</span></span></label>
     <div id="pl-cur" class="pl-cur" aria-live="polite"></div></div>`);
   el('pl-play').onclick = () => playing ? pause() : play();
   el('pl-prev').onclick = () => { pause(); const i = R.indexAt(t - 0.001); seek(i >= 0 ? E[i].t : t0); };
@@ -73,7 +73,7 @@ function play() {
   playing = true; lastFrame = performance.now();
   el('pl-play').textContent = 'Pause'; el('pl-play').setAttribute('aria-pressed', 'true');
   el('now').querySelector('.state-main').className = 'state-main state-active';
-  el('pl-state').textContent = `Playing · ${speed}× demonstration clock`;
+  el('pl-state').textContent = `Playing · ${speed}×`;
   if (!raf) raf = requestAnimationFrame(frame);
 }
 function pause() {
@@ -98,8 +98,8 @@ function frame(now) {
 function seek(x, quiet) { t = Math.max(t0, Math.min(t1, x)); clock(); paint(true); if (!quiet) writeHash(); }
 function clock() {
   el('pl-clock').textContent = `${new Date(t * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })} · ${hms(t)} UTC`;
-  el('pl-note').textContent = `Recorded time. ${span(t - t0)} into the ${span(t1 - t0)} recorded window · demonstration clock ${playing ? `running at ${speed}×` : `paused · ${speed}× selected`}.`;
-  if (playing) el('pl-state').textContent = `Playing · ${speed}× demonstration clock`;
+  el('pl-note').textContent = `+${span(t - t0)} of ${span(t1 - t0)}`;
+  if (playing) el('pl-state').textContent = `Playing · ${speed}×`;
   const r = el('pl-range'); if (r && document.activeElement !== r) r.value = String(Math.round(t));
   el('pl-pos').textContent = hms(t);
 }
@@ -117,7 +117,7 @@ function paint(force) {
   if (!force && i === shownIdx) { drawPlayhead(); return; }
   shownIdx = i;
   const e = E[i];
-  update('pl-cur', e ? `<span class="label">Last recorded event · ${hms(e.t)} UTC · ${esc(KIND[e.kind] || e.kind)}</span><div>${link(e)}${e.detail ? ` <small>${esc(e.detail)}</small>` : ''}</div>` : '<span class="label">Before the first recorded event</span><div>Counts are those at the start of the recorded window.</div>');
+  update('pl-cur', e ? `<span class="label">Last recorded event · ${hms(e.t)} UTC · ${esc(KIND[e.kind] || e.kind)}</span><div>${link(e)}${e.detail ? ` <small>${esc(e.detail)}</small>` : ''}</div>` : '<span class="label">Window start · no events yet</span>');
   stats(i); feed(i); panels(i); drawPlayhead();
   el('sync').className = 'good'; el('sync').textContent = `Replay · ${i + 1} of ${E.length} recorded events`;
 }
@@ -126,12 +126,12 @@ function stats(i) {
   const s = statsAt(i), s0 = D.initial || {}, keys = D.stats_keys || Object.keys(s);
   const d = k => { const v = val(s, k) - val(s0, k); return Number.isFinite(v) ? (v > 0 ? `+${num(v)}` : num(v)) : '—'; };
   if (simple()) {
-    const tiles = [['Matches to known asteroids', s.unique_known_objects, 'Already in the asteroid catalogues', 'cat-known'],
-      ['Possible earlier sightings', s.potential_precoveries, `Of known asteroids · ${num(s.image_confirmed)} tracklets image-checked`, 'cat-prelim', true],
-      ['Unidentified candidates', s.candidates_credible, `Credible · of ${num(s.candidates)} unidentified tracklets`, 'cat-prelim', true],
-      ['Confirmed discoveries', 0, 'Only after manual review', 'cat-confirmed']];
-    update('stats', `<div class="tiles">${tiles.map(([l, v, note, cls, pre]) => `<div class="tile ${cls}"><span>${l}</span><b>${num(v)}</b><small>${note}${pre ? '<br><span class="nyc">Not yet confirmed</span>' : ''}</small></div>`).join('')}</div>
-      <p><small>Totals at ${hms(t)} UTC in the recorded replay. Switch to Advanced for every count.</small></p>`);
+    const tiles = [['Known recoveries', s.unique_known_objects, 'Catalogued objects', 'cat-known'],
+      ['Potential precoveries', s.potential_precoveries, `${num(s.image_confirmed)} tracklets image-confirmed`, 'cat-prelim', true],
+      ['Credible candidates', s.candidates_credible, `of ${num(s.candidates)} unidentified tracklets`, 'cat-prelim', true],
+      ['Confirmed discoveries', 0, '', 'cat-confirmed']];
+    update('stats', `<div class="tiles">${tiles.map(([l, v, note, cls, pre]) => `<div class="tile ${cls}"><span>${l}</span><b>${num(v)}</b><small>${note}${pre ? '<br><span class="nyc">Unconfirmed</span>' : ''}</small></div>`).join('')}</div>
+      <p><small>Totals at ${hms(t)} UTC</small></p>`);
     return;
   }
   const tiles = [['Known objects recovered', s.unique_known_objects, 'Catalogue identifications', 'cat-known'], ['Potential precoveries', s.potential_precoveries, 'Preliminary · known objects · unconfirmed', 'cat-prelim'],
@@ -140,8 +140,7 @@ function stats(i) {
     <table class="record"><thead><tr><th>Outcome</th><th>Window start</th><th>Change</th><th>At ${hms(t)}</th></tr></thead>${GROUPS.map(([name, ks]) => {
       const rows = ks.filter(k => k === 'discoveries' || keys.includes(k));
       return rows.length ? `<tbody><tr class="group"><th colspan="4" scope="colgroup">${name}</th></tr>${rows.map(k => `<tr><td>${k === 'discoveries' ? 'Confirmed discoveries' : esc(LABEL[k] || k.replace(/_/g, ' '))}</td><td>${num(val(s0, k))}</td><td>${d(k)}</td><td>${num(val(s, k))}</td></tr>`).join('')}</tbody>` : '';
-    }).join('')}</table>
-    <p><small>Each count is the value recorded with the last event at or before the replay time; it changes only at recorded events.</small></p>`);
+    }).join('')}</table>`);
 }
 function feed(i) {
   const plain = simple(), limit = expanded ? 60 : plain ? 6 : 12;
@@ -164,11 +163,11 @@ function panels(i) {
       + `<p><small>${num(countKind('validate', i))} post-detection verifications and ${num(countKind('identify', i))} catalogue identifications recorded so far in the replay.</small></p>`
       + (rows(lastOf(['precovery', 'candidate'], i, 6)) || '<p>No precovery or candidate events yet at this time.</p>'));
     const orb = lastOf(['orbit'], i, 6);
-    update('p-orbit', counters(s, s0, ['orbit_fits']) + (orb.length ? rows(orb) : `<p>No orbit-fitting events in the recorded window up to this time. The ${num(s.orbit_fits)} recorded fits are listed on the <a href="index.html#orbits">Orbits</a> page.</p>`));
+    update('p-orbit', counters(s, s0, ['orbit_fits']) + (orb.length ? rows(orb) : `<p>No orbit-fitting events in the recorded window up to this time. The ${num(s.orbit_fits)} recorded fits are listed on the <a href="research.html#orbits">Orbits</a> page.</p>`));
   }
   const runs = lastOf(['scheduler'], i, simple() ? 4 : 8);
   update('p-sched', (simple() ? '' : counters(s, s0, ['scheduler_runs', 'research_tasks_complete'])) + (rows(runs) || '<p>No scheduler runs recorded yet at this time.</p>')
-    + `<p><small>Recorded runs of the research scheduler (research_runs), in the order they happened. ${num(countKind('research', i))} research task events so far.</small></p>`);
+    + `<p><small>${num(countKind('research', i))} research task events</small></p>`);
 }
 
 /* ── hourly activity, drawn once; only the playhead moves ── */
@@ -183,7 +182,7 @@ function charts() {
       ${bins.map((v, j) => { const ht = Math.max(v > 0 ? 1.5 : 0, v / m * (base - top)); return `<rect class="col" data-end="${h0 + (j + 1) * 3600}" x="${(j * bw + 1).toFixed(1)}" width="${(bw - 2).toFixed(1)}" y="${(base - ht).toFixed(1)}" height="${ht.toFixed(1)}" rx="1"><title>${hms(h0 + j * 3600).slice(0, 5)} UTC · ${v}</title></rect>`; }).join('')}
       <line class="playhead" x1="0" x2="0" y1="${top - 2}" y2="${base + 2}"/>
       <g class="ax"><text y="81">${hms(h0).slice(0, 5)}</text><text x="${W}" y="81" text-anchor="end">${hms(h0 + n * 3600).slice(0, 5)} UTC</text></g></svg></figure>`;
-  }).join('') + '<p class="note"><small>Bars count recorded events per hour. The gold line is the replay time; later hours are dimmed.</small></p>');
+  }).join('') + '');
 }
 function drawPlayhead() {
   document.querySelectorAll('#charts svg').forEach(s => {

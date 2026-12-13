@@ -1,151 +1,91 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parallax · Public demonstration</title>
-<meta name="description" content="Public, read-only demonstration of Parallax with recorded research data from 12 December 2026.">
+<script>if (/^#(?:home|overview|ws|results|science|precovery|candidates|orbits|inspect|coverage|performance|research|inv|assoc|case|t=|g=)/.test(location.hash)) location.replace('research.html'+location.search+location.hash);</script>
+<title>Parallax · Archival asteroid research</title>
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="brand/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="brand/parallax-icon-dark-256.png">
-<script src="js/demo-shim.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/view.js"></script>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/parallax.css">
-<link rel="stylesheet" href="css/demo.css">
+<link rel="stylesheet" href="css/home-preview.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/site-chrome.js"></script>
 </head>
-<body data-view="sky">
-<div class="demo-banner" role="note"><b>Public demonstration</b> · recorded research data from 12 December 2026 · read-only · not connected to live production.</div>
-<header class="topbar">
-  <a class="brand logo" href="index.html#overview" aria-label="Parallax demonstration overview"><img class="wm on-dark" src="brand/parallax-wordmark-compact-dark.svg" alt="Parallax" height="16"><img class="wm on-light" src="brand/parallax-wordmark-compact-light.svg" alt="Parallax" height="16"><img class="sym on-dark" src="brand/parallax-symbol-small-dark.svg" alt="Parallax" height="22"><img class="sym on-light" src="brand/parallax-symbol-small-light.svg" alt="Parallax" height="22"></a>
-  <button class="btn demo-ov-btn" id="open-overview" type="button" title="Demonstration overview (O)">Overview</button>
-  <a class="live-entry" href="live.html">Live Research <span class="demo-tag">replay</span></a>
-  <div class="tb-items" id="tb">
-    <span class="tb-cell"><span class="lbl">mode</span><b class="mono" id="tb-mode">—</b></span>
-    <span class="tb-cell"><span class="lbl">validation</span><b class="mono" id="tb-valid">—</b></span>
-    <span class="tb-cell"><span class="dot info" id="tb-worker"></span><span class="lbl">data</span><b class="mono" id="tb-worker-t">recorded</b></span>
-        <span class="tb-cell tb-counts mono" id="tb-counts">—</span>
-    <span class="tb-cell mono tb-poll" id="tb-poll">—</span>
-  </div>
-  <div class="view-switch" role="group" aria-label="Level of detail" title="Choose how much scientific detail to show"><button type="button" data-view-set="simple" aria-pressed="true">Simple</button><button type="button" data-view-set="advanced" aria-pressed="false">Advanced</button></div>
-  <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
-  <button class="btn primary" id="open-search" type="button">Search<span class="sm-hide"> archive</span></button>
-</header>
-<div class="limits" id="limits" hidden><span id="limits-text"></span><button class="x" id="limits-x" type="button" aria-label="Dismiss limitations for this session">×</button></div>
-<div class="pin" id="pin" hidden></div>
-<div class="intro simple-only" id="intro"><p>Parallax searches archived sky-survey images for moving objects such as asteroids. The map shows the patches of sky it has searched. The list shows each track it has measured, meaning one moving object seen across a few images; choose one to find it on the map. <a href="live.html">Replay a recorded day of research</a>.</p><p class="sel" id="intro-sel" aria-live="polite"></p></div>
+<body>
 
-<main class="ws" id="ws">
-  <!-- left: catalogue -->
-  <section class="panel list" id="p-list" data-pane="data">
-    <div class="ph"><span class="ph-l"><span class="simple-only">Measured tracks</span><span class="adv-only">Catalogue</span></span><span class="ph-r mono" id="list-age"></span><button class="ib drawer-x" data-close-drawer type="button" aria-label="Close list">×</button></div>
-    <div class="loadline" id="list-load"></div>
-    <div class="counts" id="counts"></div>
-    <div class="filter adv-only">
-      <input id="q" type="search" placeholder="filter id, object, class   /" autocomplete="off" spellcheck="false" aria-label="Filter tracklets">
-      <div class="chips" id="chips"></div>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hb"><div class="hb-move" aria-hidden="true"><div class="hb-grid"></div></div></div>
+    <div class="intro wrap">
+      <div class="intro-text">
+        <h1>Search for asteroids from your own computer.</h1>
+        <p class="lead">Parallax analyses archived telescope images to identify moving objects and uncover potential earlier asteroid sightings.</p>
+        <div class="actions"><a class="btn btn-gold" href="research.html#overview">Explore the research</a><a class="btn btn-ghost github" href="https://github.com/JoshyTheDev/parallax/tree/main" target="_blank" rel="noopener noreferrer"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.3-5.467-1.332-5.467-5.93 0-1.31.467-2.38 1.236-3.22-.135-.303-.54-1.524.105-3.176 0 0 1.008-.322 3.3 1.23A11.5 11.5 0 0 1 12 6.297c1.02.005 2.045.138 3.003.404 2.29-1.552 3.295-1.23 3.295-1.23.648 1.652.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View on GitHub</a></div>
+      </div>
     </div>
-    <div class="lt-head adv-only"><button data-sort="id">tracklet</button><button data-sort="speed_arcsec_hour">″/h</button><button data-sort="rms_arcsec">rms″</button><button data-sort="n">n</button></div>
-    <div class="rows" id="rows" role="listbox" aria-label="Tracklets"></div>
-    <div class="ph sub adv-only"><span class="ph-l">Groups</span><span class="ph-r mono" id="g-count"></span></div>
-    <div class="rows groups adv-only" id="grows"></div>
+    <div class="hb-lab" id="hb-lab" role="group" aria-label="Recorded observation" hidden></div>
+    <button type="button" class="hb-pause" id="hb-pause" aria-pressed="false" aria-label="Pause background motion" title="Pause background motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5.5 3.5v9M10.5 3.5v9"/><path class="i-play" d="M5 3.2v9.6L12.8 8z"/></svg></button>
   </section>
 
-  <!-- centre: sky + blink -->
-  <section class="stage" id="stage">
-    <section class="panel sky" id="p-sky" data-pane="sky">
-      <div class="ph"><span class="ph-l"><span class="simple-only">Sky map</span><span class="adv-only">Sky atlas</span></span>
-        <span class="ph-r">
-          <span class="adv-only"><label class="cb" title="Show measured cutout footprints"><input type="checkbox" id="lay-cov" checked>footprints</label><label class="cb" title="Show measured tracklet positions"><input type="checkbox" id="lay-trk" checked>tracklets</label>
-</span>
-          <button class="ib" id="sky-fit" type="button" title="Frame selected group"><span class="simple-only">Recentre</span><span class="adv-only">frame</span></button>
-        </span></div>
-      <div class="well" id="aladin"></div>
-      <div class="legend mono"><span class="lg-ctx" title="No survey background images are loaded in the public demonstration"><span class="adv-only">drawn locally · no survey background</span><span class="simple-only">map drawn from recorded positions</span></span><span><i class="lg-cov"></i><span class="adv-only">measured cutout footprint</span><span class="simple-only">area searched</span></span><span><i class="lg-trk"></i><span class="adv-only">measured positions</span><span class="simple-only">measured track</span></span><span><i class="lg-sel"></i>selected</span></div>
-      <div class="well-msg" id="sky-msg" hidden></div>
-    </section>
-    <div class="split" id="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize sky / blink split"></div>
-    <section class="panel blink" id="p-blink" data-pane="blink">
-      <div class="ph"><span class="ph-l">Blink comparator</span>
-        <span class="ph-c mono" id="bk-title">—</span>
-        <span class="ph-r seg" role="group" aria-label="Image type"><button id="m-frame" aria-pressed="true" type="button">F frame</button><button id="m-diff" aria-pressed="false" type="button">D difference</button></span></div>
-      <div class="loadline" id="bk-load"></div>
-      <div class="well bk-well" id="bk-well">
-        <canvas id="bk"></canvas>
-        <svg id="bk-ov" class="bk-ov"></svg>
-        <div class="bk-hud mono" id="bk-hud"></div>
-        <div class="bk-read mono" id="bk-read"></div>
-        <div class="well-msg" id="bk-msg"></div>
+  <section class="stats wrap" aria-label="Research so far">
+    <a class="stat" href="research.html#coverage"><b id="s-fields">—</b><span>sky fields searched</span></a>
+    <a class="stat" href="research.html#results=known"><b id="s-known">—</b><span>known asteroids recovered</span></a>
+    <a class="stat" href="research.html#results=precovery"><b id="s-pre" class="gold">—</b><span>potential precoveries<small>Unconfirmed</small></span></a>
+    <a class="stat" href="research.html#results=candidates"><b id="s-cand" class="gold">—</b><span>unidentified moving objects<small>Unconfirmed</small></span></a>
+    <a class="stat" href="research.html#science"><b>0</b><span>confirmed discoveries</span></a>
+  </section>
+  <p class="stats-note wrap">A precovery is an earlier observation of an asteroid found after it was discovered. From one recorded research session, December 2026. Nothing has yet been reviewed or reported to the Minor Planet Center.</p>
+
+  <section class="hw wrap" id="how" aria-labelledby="hw-h">
+    <div class="hw-text">
+      <h2 id="hw-h">How Parallax works</h2>
+      <p>Parallax compares images of the same region of sky, identifies objects that move between observations, and checks their paths against known asteroid catalogues.</p>
+      <a class="more" href="methodology.html">Read the methodology</a>
+    </div>
+    <figure class="hw-fig">
+      <ol class="hw-steps" aria-label="Simulation stages"><li>Observe</li><li>Align</li><li>Detect</li><li>Track</li><li>Replay</li></ol>
+      <p class="hw-explain" id="hw-explain">Four images record the same sky at different times.</p>
+      <div class="hw-stage" role="img" aria-label="Illustrative simulation: four exposures of the same star field line up; one faint point changes position between them, each position is circled in gold, and the circles are joined by a line showing its track."></div>
+      <figcaption class="hw-note"><span>Illustrative simulation</span><span class="sim-controls"><button type="button" id="hw-play" aria-label="Pause simulation">Pause</button><button type="button" id="hw-replay" aria-label="Replay simulation">Replay</button></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="ex wrap" id="764647" aria-labelledby="ex-h">
+    <figure class="ex-fig">
+      <div class="blink"><img id="bl-a" alt="Pan-STARRS1 image of asteroid 764647, 13 September 2010" width="270" height="270">
+        <svg viewBox="0 0 270 270" aria-hidden="true"><polyline id="bl-track" class="trk"/><g id="bl-mk" class="mk"><circle r="11"/></g></svg>
       </div>
-      <div class="bk-ctl">
-        <div class="grp">
-          <button class="ib" id="bk-prev" type="button" title="Previous frame (←)">◂</button>
-          <button class="ib play" id="bk-play" type="button" title="Play / pause (Space)">▶</button>
-          <button class="ib" id="bk-next" type="button" title="Next frame (→)">▸</button>
-          <span class="frames" id="bk-frames"></span>
-        </div>
-        <label class="grp"><span class="lbl">interval</span><input type="range" id="bk-speed" min="100" max="2000" step="50" value="500"><b class="mono" id="bk-speed-v">500 ms</b></label>
-        <div class="grp seg" role="group" aria-label="Pixel source"><button id="src-png" aria-pressed="true" type="button" title="Pre-rendered 8-bit evidence PNG; fast blink">PNG</button><button id="src-fits" aria-pressed="false" type="button" title="Stored render of the aligned pixels, where one is published">stored render</button></div>
-        <span class="grp png-only"><label><span class="lbl">black</span><input type="range" id="bk-lo" min="0" max="254" value="0"><b class="mono" id="bk-lo-v">0</b></label></span>
-        <span class="grp png-only"><label><span class="lbl">white</span><input type="range" id="bk-hi" min="1" max="255" value="255"><b class="mono" id="bk-hi-v">255</b></label></span>
-        <label class="grp png-only"><span class="lbl">curve</span><select id="bk-curve"><option value="linear">linear</option><option value="sqrt">sqrt</option><option value="log">log</option><option value="asinh">asinh</option><option value="square">square</option></select></label>
-        <label class="grp fits-only"><span class="lbl">stretch</span><select id="fx-stretch"><option>asinh</option><option>linear</option><option>log</option><option>sqrt</option></select></label>
-        <label class="grp fits-only"><span class="lbl">low pct</span><input type="number" id="fx-low" class="mono num" min="0" max="100" step="0.1" value="20"></label>
-        <label class="grp fits-only"><span class="lbl">high pct</span><input type="number" id="fx-high" class="mono num" min="0" max="100" step="0.1" value="99.7"></label>
-        <label class="grp chk"><input type="checkbox" id="bk-inv"><span class="lbl">invert</span></label>
-        <label class="grp chk"><input type="checkbox" id="bk-marks" checked><span class="lbl">positions</span></label>
-        <label class="grp chk"><input type="checkbox" id="bk-trail" checked><span class="lbl">trail</span></label>
-        <label class="grp chk"><input type="checkbox" id="bk-all"><span class="lbl">all tracklets</span></label>
-        <div class="grp"><button class="ib" id="bk-zin" type="button" title="Zoom in (+)">+</button><button class="ib" id="bk-zout" type="button" title="Zoom out (−)">−</button><button class="ib" id="bk-z1" type="button" title="1:1 pixels">1:1</button><button class="ib" id="bk-zfit" type="button" title="Fit (0)">fit</button><button class="ib" id="bk-ztgt" type="button" title="Centre on selected tracklet">target</button></div>
-        <div class="bk-note" id="bk-note"></div>
-      </div>
-    </section>
-  </section>
-
-  <!-- right: inspector -->
-  <section class="panel insp" id="p-insp" data-pane="data">
-    <div class="ph"><span class="ph-l">Evidence inspector</span><span class="ph-r"><button class="ib" id="insp-x" type="button" title="Collapse (⌘I)">⟩</button></span></div>
-    <div class="loadline" id="insp-load"></div>
-    <div class="insp-body" id="insp"></div>
-  </section>
-  <button class="rail rail-r" id="rail-insp" type="button" hidden>EVIDENCE INSPECTOR</button>
-
-  <!-- bottom: timeline -->
-  <section class="panel tl" id="p-tl" data-pane="log">
-    <div class="ph"><span class="ph-l">Timeline</span><span class="ph-c mono" id="tl-span"></span><span class="ph-r"><button class="ib" id="tl-x" type="button" title="Collapse (⌘J)">⌄</button></span></div>
-    <div class="tl-body">
-      <svg id="tl-axis" class="tl-axis" preserveAspectRatio="none"></svg>
-      <div class="log mono" id="log"></div>
+      <div class="ex-controls"><button type="button" id="bl-play">Pause</button><label>View <select id="bl-view"><option value="aligned">Aligned</option><option value="original">Original</option></select></label><label><input type="checkbox" id="bl-overlay" checked> Measured path</label></div>
+      <p class="bl-status" id="bl-status" aria-live="off"></p>
+      <figcaption class="bl-bar"><span class="bl-src">Pan-STARRS1 · 13 Sep 2010</span><span class="bl-dots" id="bl-dots" role="group" aria-label="Exposures"></span></figcaption>
+      <p class="ex-derived" id="bl-derived">Aligned: derived WCS visualisation, north up and east left. Unavailable pixels remain blank.</p>
+    </figure>
+    <div class="ex-text">
+      <h2 id="ex-h">Asteroid 764647</h2><p class="ex-extension"><strong id="ext-d">904 days</strong><span>Potential extension to its observation history</span></p>
+      <p>Parallax identified potential observations from September 2010, about two and a half years before its recorded history began.</p>
+      <dl class="ex-facts">
+        <div><dt>Designation</dt><dd>764647 <span class="mono">(2013 EH178)</span></dd></div>
+        <div><dt>Potential observation</dt><dd>13 Sep 2010</dd></div>
+        <div><dt>First recorded observation</dt><dd>5 Mar 2013</dd></div>
+        <div><dt>Potential extension</dt><dd>Approximately 2.5 years</dd></div>
+      </dl>
+      <p class="ex-note">Potential precovery, requires scientific review. The playback shows catalogue positions from the recorded case. The first exposure is shown separately for diagnostic review. The potential precovery is unconfirmed.</p>
+      <a class="more" href="asteroid-764647.html">See the evidence</a>
     </div>
   </section>
-  <button class="rail rail-b" id="rail-tl" type="button" hidden>TIMELINE · EVENTS</button>
+
+  <section class="close wrap" id="start" aria-labelledby="close-h">
+    <h2 id="close-h">Run Parallax on your computer</h2>
+    <p>Parallax is being developed so anyone can search astronomical archives using their own computer and contribute findings for scientific review.</p>
+    <p class="close-note">Installation is not yet available. This website shows recorded research only.</p>
+    <div class="actions"><a class="btn btn-gold github" href="https://github.com/JoshyTheDev/parallax/tree/main" target="_blank" rel="noopener noreferrer"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.084 1.838 1.237 1.838 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.3-5.467-1.332-5.467-5.93 0-1.31.467-2.38 1.236-3.22-.135-.303-.54-1.524.105-3.176 0 0 1.008-.322 3.3 1.23A11.5 11.5 0 0 1 12 6.297c1.02.005 2.045.138 3.003.404 2.29-1.552 3.295-1.23 3.295-1.23.648 1.652.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>View on GitHub</a><a class="btn btn-ghost" href="documentation.html">Documentation</a></div>
+  </section>
 </main>
 
-<nav class="tabs" id="tabs" aria-label="Views">
-  <a class="live-tab" href="live.html" aria-label="Live Research replay">Live</a>
-  <button data-tab="sky" aria-current="true" type="button">Sky</button>
-  <button data-tab="blink" type="button">Blink</button>
-  <button data-tab="data" type="button"><span class="simple-only">List</span><span class="adv-only">Data</span></button>
-  <button data-tab="log" type="button">Log</button>
-</nav>
-<button class="ib drawer-btn" id="drawer-btn" type="button" title="Catalogue (L)">☰ catalogue</button>
 
-<dialog id="search" class="dlg">
-  <form method="dialog" id="search-form">
-    <div class="ph"><span class="ph-l">Search archive</span><button class="ib" value="cancel" type="submit" formnovalidate aria-label="Close">×</button></div>
-    <div class="dlg-body">
-      <p class="demo-note">Searches are not available in the public demonstration. It shows recorded results only and sends nothing to a server.</p>
-      <div class="dlg-act"><button class="btn primary" value="cancel" type="submit">Close</button></div>
-    </div>
-  </form>
-</dialog>
-<div class="toast mono" id="toast" hidden></div>
-
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/home-preview.js"></script>
+<script>ParallaxSite.mount()</script>
 </body>
 </html>

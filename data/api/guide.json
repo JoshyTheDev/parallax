@@ -1,1 +1,90 @@
-{"schema":"parallax-demo-guide/1","title":"Parallax public demonstration","intro":"This demonstration replays recorded research activity from Parallax, an autonomous system that searches archival sky-survey images for moving objects. It uses the production interface and a sanitised record from 12 December 2026. It is not connected to live production, and nothing shown here can be submitted, changed or published.","playback_note":"The playback clock is a demonstration control. Each event happened at the time shown; the speed control only changes how quickly you move through them.","categories":[{"id":"known","label":"Known recovery","meaning":"A tracklet matched to a catalogued asteroid (SkyBoT, with a JPL Horizons position check). This is not a discovery."},{"id":"precovery","label":"Potential precovery (unconfirmed)","meaning":"A detection that predates the first observation in JPL's orbit for a known object. It remains unconfirmed until human review and independent checks."},{"id":"image","label":"Image-confirmed","meaning":"A moving source is present in the original pixels at every epoch, with no stationary counterpart. This shows a real signal. It does not show that the object is new."},{"id":"candidate","label":"Unidentified tracklet","meaning":"A linked track with no catalogued match. Most are expected to be chance alignments or poorly constrained known objects. None is a discovery."},{"id":"credible","label":"Credible unidentified candidate","meaning":"An unidentified tracklet that passes every automated test: strong core evidence, image confirmation, a complete wide search with no known object, and an expected chance linkage below 0.01. It is single-night and cannot be designated without further observations."},{"id":"rejected","label":"Rejected linkage","meaning":"A linkage that failed the evidence tests. It is kept as evidence and as a negative control."}],"discoveries":{"confirmed":0,"text":"No confirmed discoveries. Nothing has been submitted to the Minor Planet Center."},"examples":[{"id":"764647","title":"Asteroid 764647 (2013 EH178)","text":"Two separate cases are recorded. A 2010-09-13 detection in four Pan-STARRS1 exposures over 52 minutes predates the earliest Minor Planet Center observation (March 2013). It is a potential precovery, unconfirmed and not in the MPC archive for that night. The image check confirmed a moving source at all four epochs (signal-to-noise 7.7 to 22.7) with no stationary counterpart. A 2014-05-07 detection from the other-nights search postdates the 2013 discovery. It would be an unreported observation, not a precovery, and its image check is marked marginal.","refs":[{"type":"case","id":"764647"},{"type":"tracklet","id":"a4601e9076441abef179-2"}]},{"id":"credible","title":"A credible unidentified candidate","text":"Tracklet 8ac15b0392e55b068eb4-0 has five detections on 15 September 2009. Each epoch is image-confirmed, and the expected chance linkage is 1.9 × 10⁻⁹. It passes every automated test, but it is a single-night track and remains unconfirmed.","refs":[{"type":"tracklet","id":"8ac15b0392e55b068eb4-0"}]},{"id":"rh222","title":"2010 RH222, a potential precovery","text":"Pan-STARRS1 recorded this object on 13 September 2010, two days before the first observation in JPL's orbit. The image check is recorded in its precovery file. The result is unconfirmed.","refs":[{"type":"precovery","id":"known-2010_RH222.json"}]}],"limitations":["Single-night tracks cannot be confirmed without further observations.","Potential precoveries have not been submitted to or accepted by the Minor Planet Center. For some, the orbit refit cannot tell the recovered positions from displaced ones.","The held-out benchmark recovered 60 of 87 reference asteroids (69%). Completeness of the search has not been established beyond that benchmark.","This demonstration includes a bounded sample of tracklets, not the whole archive."]}
+{
+  "schema": "parallax-demo-guide/1",
+  "title": "Parallax public demonstration",
+  "intro": "This demonstration replays recorded research activity from Parallax, an autonomous system that searches archival sky-survey images for moving objects. It uses the production interface and a sanitised record from 12 December 2026. It is not connected to live production, and nothing shown here can be submitted, changed or published.",
+  "playback_note": "The playback clock is a demonstration control. Each event happened at the time shown; the speed control only changes how quickly you move through them.",
+  "categories": [
+    {
+      "id": "known",
+      "label": "Known recovery",
+      "meaning": "A tracklet matched to a catalogued asteroid (SkyBoT, with a JPL Horizons position check). This is not a discovery."
+    },
+    {
+      "id": "precovery",
+      "label": "Potential precovery (unconfirmed)",
+      "meaning": "A detection that predates the first observation in JPL's orbit for a known object. It remains unconfirmed until human review and independent checks."
+    },
+    {
+      "id": "image",
+      "label": "Image-confirmed",
+      "meaning": "A moving source is present in the original pixels at every epoch, with no stationary counterpart. This shows a real signal. It does not show that the object is new."
+    },
+    {
+      "id": "candidate",
+      "label": "Unidentified tracklet",
+      "meaning": "A linked track with no catalogued match. Most are expected to be chance alignments or poorly constrained known objects. None is a discovery."
+    },
+    {
+      "id": "credible",
+      "label": "Credible unidentified candidate",
+      "meaning": "An unidentified tracklet that passes every automated test: strong core evidence, image confirmation, a complete wide search with no known object, and an expected chance linkage below 0.01. It is single-night and cannot be designated without further observations."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected linkage",
+      "meaning": "A linkage that failed the evidence tests. It is kept as evidence and as a negative control."
+    }
+  ],
+  "discoveries": {
+    "confirmed": 0,
+    "text": "No confirmed discoveries. Nothing has been submitted to the Minor Planet Center."
+  },
+  "examples": [
+    {
+      "id": "764647",
+      "title": "Asteroid 764647 (2013 EH178)",
+      "text": "Two separate cases are recorded. A 2010-09-13 detection in four Pan-STARRS1 exposures over 52 minutes predates the earliest Minor Planet Center observation (March 2013). It is a potential precovery, unconfirmed and not in the MPC archive for that night. The image check confirmed a moving source at all four epochs (signal-to-noise 7.7 to 22.7) with no stationary counterpart. A 2014-05-07 detection from the other-nights search postdates the 2013 discovery. It would be an unreported observation, not a precovery, and its image check is marked marginal.",
+      "refs": [
+        {
+          "type": "case",
+          "id": "764647"
+        },
+        {
+          "type": "tracklet",
+          "id": "a4601e9076441abef179-2"
+        }
+      ],
+      "summary": "Four Pan-STARRS1 exposures from 13 September 2010, two and a half years before its first recorded observation. A potential precovery, unconfirmed."
+    },
+    {
+      "id": "credible",
+      "title": "A credible unidentified candidate",
+      "text": "Tracklet 8ac15b0392e55b068eb4-0 has five detections on 15 September 2009. Each epoch is image-confirmed, and the expected chance linkage is 1.9 × 10⁻⁹. It passes every automated test, but it is a single-night track and remains unconfirmed.",
+      "refs": [
+        {
+          "type": "tracklet",
+          "id": "8ac15b0392e55b068eb4-0"
+        }
+      ],
+      "summary": "A single-night track that passed every automated test, with an expected chance linkage of 1.9 × 10⁻⁹. Still unconfirmed."
+    },
+    {
+      "id": "rh222",
+      "title": "2010 RH222, a potential precovery",
+      "text": "Pan-STARRS1 recorded this object on 13 September 2010, two days before the first observation in JPL's orbit. The image check is recorded in its precovery file. The result is unconfirmed.",
+      "refs": [
+        {
+          "type": "precovery",
+          "id": "known-2010_RH222.json"
+        }
+      ],
+      "summary": "Pan-STARRS1 recorded this object on 13 September 2010, two days before its first observation in JPL's orbit. The result is unconfirmed."
+    }
+  ],
+  "limitations": [
+    "Single-night tracks cannot be confirmed without further observations.",
+    "Potential precoveries have not been submitted to or accepted by the Minor Planet Center. For some, the orbit refit cannot tell the recovered positions from displaced ones.",
+    "The held-out benchmark recovered 60 of 87 reference asteroids (69%). Completeness of the search has not been established beyond that benchmark.",
+    "This demonstration includes a bounded sample of tracklets, not the whole archive."
+  ]
+}

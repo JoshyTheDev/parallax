@@ -69,6 +69,12 @@ tr.dp-hit td, .dp-hit { box-shadow:inset 2px 0 0 var(--accent); }
   .demo-pg .nw-body { padding-left:var(--s4); padding-right:var(--s4); }
   .demo-ov-btn { padding:0 6px; }
 }
+/* Overview (demonstration): short copy, large figures, open layout. Built for reading, not density. */
+@media (max-width:767px) {
+}
+/* The production top bar's MODE/VALIDATION read-outs are not part of the demonstration. */
+.tb-items { display:none !important; }
+
 /* Simple view hides the expert drawers' buttons; the overview stays available in both views. */
 :root[data-view="simple"] #open-overview { display:inline-block !important; }
 /* The visit badge counts since the first visit; on a recorded snapshot that is the whole record, so it is not shown. */

@@ -22,6 +22,7 @@ export class Blink {
     this.interval = 500; this.timer = null;
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     new ResizeObserver(() => this.resize()).observe(this.well);
+    this.visible = false; new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; }).observe(this.well);
     this.bind();
   }
   bind() {
@@ -124,7 +125,7 @@ export class Blink {
   play() {
     if (this.timer || this.frames.length < 2) return;
     $('bk-play').textContent = '❚❚'; $('bk-play').setAttribute('aria-pressed', 'true');
-    this.timer = setInterval(() => this.step(1), this.interval);
+    this.timer = setInterval(() => { if (this.visible && !document.hidden && !document.body.classList.contains('panel-open') && !document.body.classList.contains('rs-open')) this.step(1); }, this.interval);
   }
   stop() { clearInterval(this.timer); this.timer = null; $('bk-play').textContent = '▶'; $('bk-play').setAttribute('aria-pressed', 'false'); }
   toggle() { this.timer ? this.stop() : this.play(); }
