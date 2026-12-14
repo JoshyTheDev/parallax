@@ -36,6 +36,11 @@ NumPy and Astropy convention with `origin=0`.
 | `fit_rms_arcsec` | Root-mean-square residual of the members about the fitted line. |
 | `mean_snr` | Mean peak signal-to-noise of the members. |
 | `min_edge_distance_px` | Smallest distance from any member to its frame edge. Small values suggest edge effects. |
+| `validation_status` | `validated` if no member is flagged by its warp mask; `diagnostic` if any member is flagged. Diagnostic tracklets are kept for inspection but are not validated measurements. |
+| `flagged_exposures` | Names of the exposures in which a member lies within 3 px of a flagged mask pixel, separated by `;`. Empty if none. |
+| `validated_n_exposures` | Number of unflagged members used for the validated fit (0 if fewer than three). |
+| `validated_rate_arcsec_per_hour` | Rate of the fit to unflagged members only. Empty if the validated fit is not available. |
+| `validated_fit_rms_arcsec` | RMS residual of the validated fit. Empty if the validated fit is not available. |
 
 ## `tracklet_members.csv`: one row per tracklet member measurement
 
@@ -53,5 +58,5 @@ Columns: `tracklet_id`, `exposure`, `filter`, `mjd_utc`, `x_px`, `y_px`, `ra_deg
 | `registration_offsets_arcsec` | Shift applied to each exposure, `[dxi, deta]`, in arcseconds. |
 | `parameters` | Every detection, linking and screening parameter used. |
 | `exposures` | Per-exposure counts: detections, screened by halo and by static source. |
-| `tracklets` | Totals by classification and by number of exposures. |
-| `control_runs` | Description, per-run tracklet counts, mean and maximum of the controls. |
+| `tracklets` | Totals by classification, by number of exposures and by validation status (`validated`, `diagnostic`). |
+| `control_runs` | Description, per-run tracklet counts, mean and maximum of the controls; `runs_with_at_least_one_tracklet`, `fraction_runs_with_tracklet` and, when no run produced a tracklet, `rule_of_three_95pct_upper_bound` (3 / runs). |

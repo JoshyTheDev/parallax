@@ -51,14 +51,10 @@ cd examples/asteroid-detection
 pip install -r requirements.txt
 python scripts/download_ps1_example.py
 python -m asteroid_detection run data/ps1_764647 --out outputs/ps1_764647 \
-    --known data/reference/horizons_764647.csv --known-name "764647 (2013 EH178)"
+    --known data/reference/horizons_764647_pan-starrs1_F51.csv --known-name "764647 (2013 EH178)"
 ```
 
-<p align="center">
-  <img src="examples/asteroid-detection/docs/images/764647-example-output.gif" alt="Four Pan-STARRS1 exposures of asteroid 764647 with the example's detections marked: a known-object recovery in gold and an unconfirmed candidate in blue" width="40%">
-</p>
-
-The example recovers the known object, with a residual of 0.05 arcseconds across four exposures, and reports one unconfirmed candidate. Neither result is a new discovery. The [example README](examples/asteroid-detection/README.md) describes the method, its limits and the control experiment that estimates chance alignments.
+The example recovers the known object within 0.4 arcseconds of its topocentric reference position, with a fit residual of 0.05 arcseconds across four exposures. The first exposure is flagged by a detector-mask bit and is reported as diagnostic only. The example also reports one unconfirmed candidate. Neither result is a new discovery. The example does not publish its animation, because the redistribution terms for the Pan-STARRS1 images were not verified. The [example README](examples/asteroid-detection/README.md) describes the method, its limits and the control experiment that estimates chance alignments.
 
 ---
 
@@ -128,7 +124,7 @@ The standalone production installation runs within one CPU core and 1 GB of memo
 - **IAU Minor Planet Center:** published observations, used for comparison only.
 - **Find_Orb:** Bill Gray (Project Pluto), with the JPL DE430 planetary ephemeris.
 
-The detection animation and candidate thumbnails use Pan-STARRS1 DR2 warp images obtained from MAST, with position markers added by Parallax. The orbit animation was generated from NASA/JPL Horizons positions. The standalone example downloads its own small set of the same Pan-STARRS1 cutouts and its own JPL Horizons reference ephemeris; see [examples/asteroid-detection/DATA.md](examples/asteroid-detection/DATA.md). The wordmark uses Inter (SIL Open Font License).
+The detection animation and candidate thumbnails use Pan-STARRS1 DR2 warp images obtained from MAST, with position markers added by Parallax. The orbit animation was generated from NASA/JPL Horizons positions. The standalone example downloads its own small set of the same Pan-STARRS1 cutouts and its own JPL Horizons reference ephemeris; see [examples/asteroid-detection/DATA.md](examples/asteroid-detection/DATA.md). The wordmark uses Inter (SIL Open Font License). Licensing for the code, documentation and images is set out in [LICENSING.md](LICENSING.md).
 
 ---
 

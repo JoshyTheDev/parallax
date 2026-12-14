@@ -62,10 +62,21 @@ the line, the member with the largest residual is dropped and the fit is repeate
 To estimate how many tracklets chance alignments would produce, the same linker is run on copies of the
 screened detections in which each exposure is shifted by an independent random offset of 20–60 arcsec.
 Real motion is destroyed by these shifts, and stars are no longer static. The number of tracklets found in
-each control is recorded in `summary.json`. The default is 50 controls.
+each control is recorded in `summary.json`, together with the number of runs that produced at least one tracklet and
+a rule-of-three upper bound when no run did. The default is 1,000 controls.
 
 A control is not a full statistical test. It gives an empirical rate of chance tracklets under the same
-detection density and parameters, and it is reported alongside the real count.
+detection density and parameters, and it is reported alongside the real count. See
+[INVESTIGATION.md](INVESTIGATION.md#chance-alignment-controls) for the results and their limits.
+
+## 6a. Mask flags and validation
+
+The warp mask beside each image (`mask_<image name>.fits`) is read when present. Any non-zero, finite value is
+a flag (NaN means no flag). A tracklet member is flagged if any pixel within 3 px of its centroid is flagged.
+A tracklet with at least one flagged member has validation status **diagnostic**. It is kept in every output,
+but it is not counted as validated. The validated fit refits the unflagged members with at least three
+exposures and is reported in `tracklets.csv` alongside the full fit. The flags do not remove pixels from
+detection or linking.
 
 ## 7. Labelling
 
@@ -76,7 +87,7 @@ recovery**. Otherwise it is a **moving-object candidate**. Neither label is a co
 ## Limitations
 
 - Detection is threshold-based. It is not designed for faint objects, crowded fields or extended sources.
-- Detector masks, warp weights and variance maps are not used.
+- Warp weights and variance maps are not used. Masks are used only to label tracklets as diagnostic.
 - The linker assumes straight-line motion over the span of the exposures, with a constant rate.
   It does not handle trailed sources, multi-night arcs or accelerating motion.
 - Chance rates depend on the detection density. A field with many detections will produce more chance
