@@ -1,53 +1,44 @@
-<!doctype html><html lang="en-GB" data-theme="dark"><head><script>if(location.hash==="#docs")location.replace("documentation.html")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Get started · Parallax</title><link rel="canonical" href="https://joshythedev.github.io/parallax/get-started.html"><meta name="description" content="Install and run the standalone Parallax asteroid detection example, including the synthetic demonstration and the public Pan-STARRS1 example."><meta property="og:title" content="Get started · Parallax"><meta property="og:type" content="website"><meta property="og:url" content="https://joshythedev.github.io/parallax/get-started.html"><meta property="og:site_name" content="Parallax"><link rel="icon" href="brand/favicon.svg"><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/home-preview.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/get-started.css"><script src="js/site-chrome.js"></script></head><body><main class="article gs-page"><div class="article-head"><h1>Get started</h1><p class="gs-intro">Install the standalone asteroid detection example and run it on your own computer. It is part of the experimental v0.1.0 prerelease. It is the public example, not the private Parallax production pipeline.</p></div><div class="article-layout"><nav class="article-toc" aria-label="On this page"><a href="#prerequisites">1. Prerequisites</a><a href="#installation">2. Installation</a><a href="#synthetic">3. Run the synthetic example</a><a href="#real-data">4. Download the real observations</a><a href="#output">5. Understand the output</a><a href="#troubleshooting">6. Troubleshooting and limitations</a></nav><div class="article-body">
-
-<section id="prerequisites"><h2>1. Prerequisites</h2>
+<!doctype html><html lang="en-GB" data-theme="dark"><head><script>if(location.hash==="#docs")location.replace("documentation.html")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Get started · Parallax</title><link rel="canonical" href="https://joshythedev.github.io/parallax/get-started.html"><meta name="description" content="Install and run the standalone Parallax asteroid detection example, including the synthetic demonstration and the public Pan-STARRS1 example."><meta property="og:title" content="Get started · Parallax"><meta property="og:type" content="website"><meta property="og:url" content="https://joshythedev.github.io/parallax/get-started.html"><meta property="og:site_name" content="Parallax"><link rel="icon" href="brand/favicon.svg"><link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/home-preview.css"><link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/get-started.css"><script src="js/site-chrome.js"></script></head><body><main class="article gs-page"><div class="article-head"><h1>Get started</h1><p class="gs-intro">Install the standalone asteroid detection example and run it on your own computer. It is part of the experimental v0.1.1 prerelease. It is the public example, not the private Parallax production pipeline.</p></div><div class="article-layout"><nav class="article-toc" aria-label="On this page"><a href="#prerequisites">1. Prerequisites</a><a href="#installation">2. Installation</a><a href="#synthetic">3. Run the synthetic example</a><a href="#real-data">4. Download the real observations</a><a href="#output">5. Understand the output</a><a href="#troubleshooting">6. Troubleshooting and limitations</a></nav><div class="article-body"><section id="prerequisites"><h2>1. Prerequisites</h2>
 <ul>
-<li><strong>Python 3.12 or 3.13.</strong> Tested with Python 3.13.5 on Linux. The automated checks run on 3.12 and 3.13. Python 3.11 is not supported, because the pinned NumPy has no 3.11 wheels.</li>
-<li><strong>git</strong>, to clone the repository. The source archive from the release page works too (see step 2).</li>
+<li><strong>Python 3.12 or 3.13.</strong> Python 3.11 is not supported, because the pinned NumPy has no 3.11 wheels.</li>
+<li><strong>pipx, uv or pip</strong>, to install the <code>parallax</code> command (step 2). Git is needed only for the Git method.</li>
 <li><strong>Internet access</strong> for the installation and, in step 4, the real-data download. The synthetic example needs no other network access.</li>
 </ul>
-<div class="gs-note"><p>Linux is the verified platform. macOS and Windows have not been tested, so this guide gives no separate instructions for them.</p></div>
+<div class="gs-note"><p>Automated checks install and run the command on Linux, macOS and Windows with Python 3.12 and 3.13, using this release's source. The published package was installed and run by hand on Linux with pipx, pip and uv.</p></div>
 </section>
-
 <section id="installation"><h2>2. Installation</h2>
-<p>Installation creates a virtual environment inside the example folder and installs the pinned packages there. It needs no administrator rights and changes nothing outside the folder.</p>
-<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="install-cmd">Copy</button></div><pre><code id="install-cmd">git clone --depth 1 --single-branch --branch v0.1.0 https://github.com/JoshyTheDev/parallax.git
+<p>Install the <code>parallax</code> command once. It then works from any folder.</p>
+<h3>Option A: pipx (recommended)</h3>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="install-pipx">Copy</button></div><pre><code id="install-pipx">pipx install parallax-asteroids</code></pre></div>
+<p>If the <code>parallax</code> command is not found afterwards, run <code>pipx ensurepath</code> and open a new terminal.</p>
+<h3>Option B: uv</h3>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="install-uv">Copy</button></div><pre><code id="install-uv">uv tool install parallax-asteroids</code></pre></div>
+<h3>Option C: pip in a virtual environment</h3>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="install-pip">Copy</button></div><pre><code id="install-pip">python3 -m venv parallax-env
+. parallax-env/bin/activate
+python -m pip install parallax-asteroids</code></pre></div>
+<p>On Windows, activate with <code>parallax-env\Scripts\activate</code> instead. The environment must be active whenever you run <code>parallax</code>.</p>
+<p>Check the installation. The first line reads <code>parallax-asteroids 0.1.1</code>.</p>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="check-version">Copy</button></div><pre><code id="check-version">parallax --version
+parallax --help</code></pre></div>
+<h3>Option D: Git source (alternative)</h3>
+<p>This method runs the example from a copy of the repository and does not install the package. It needs git. Use the <code>python -m asteroid_detection</code> commands in the details boxes of steps 3 and 4.</p>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="install-git">Copy</button></div><pre><code id="install-git">git clone --depth 1 --single-branch --branch v0.1.1 https://github.com/JoshyTheDev/parallax.git
 cd parallax/examples/asteroid-detection
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt</code></pre></div>
-<p>Check that the command-line interface starts:</p>
-<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="help-cmd">Copy</button></div><pre><code id="help-cmd">python -m asteroid_detection --help</code></pre></div>
-<p>The output is:</p>
-<div class="gs-term"><pre><code>usage: asteroid_detection [-h] {run,synth} ...
-
-Command-line interface: ``python -m asteroid_detection run`` and ``...
-synth``.
-
-positional arguments:
-  {run,synth}
-    run        detect and link moving sources in FITS exposures
-    synth      write a SYNTHETIC test dataset (not astronomical data)
-
-options:
-  -h, --help   show this help message and exit</code></pre></div>
-<p>Each new terminal session needs the environment activated again: run <code>. .venv/bin/activate</code> from the example folder.</p>
-<details><summary>Download the source archive instead of cloning</summary>
-<p>If git is not installed, download the release archive and unpack it. This is the same release, and the folder name includes the version.</p>
-<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="archive-cmd">Copy</button></div><pre><code id="archive-cmd">curl -L -O https://github.com/JoshyTheDev/parallax/archive/refs/tags/v0.1.0.tar.gz
-tar -xzf v0.1.0.tar.gz
-cd parallax-0.1.0/examples/asteroid-detection</code></pre></div>
-<p>Then continue from the <code>python3 -m venv .venv</code> line above.</p>
-</details>
+<p>Without git, download the release archive instead. The folder name includes the version. Then continue with the virtual environment commands above.</p>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="archive-cmd">Copy</button></div><pre><code id="archive-cmd">curl -L -O https://github.com/JoshyTheDev/parallax/archive/refs/tags/v0.1.1.tar.gz
+tar -xzf v0.1.1.tar.gz
+cd parallax-0.1.1/examples/asteroid-detection</code></pre></div>
 </section>
-
 <section id="synthetic"><h2>3. Run the synthetic example</h2>
 <p>The synthetic dataset has four simulated exposures and a moving point source with a known true path. It is generated on your computer and needs no download. Every file it writes is labelled as not an astronomical observation.</p>
-<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="synth-cmd">Copy</button></div><pre><code id="synth-cmd">python -m asteroid_detection synth --out outputs/synthetic
-python -m asteroid_detection run outputs/synthetic --out outputs/synthetic_run \
-    --known outputs/synthetic/truth_ephemeris.csv --known-name "SYNTHETIC source"</code></pre></div>
-<p>The output is:</p>
-<div class="gs-term"><pre><code>wrote 4 synthetic exposures to outputs/synthetic
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="synth-cmd">Copy</button></div><pre><code id="synth-cmd">parallax run synthetic
+parallax verify synthetic</code></pre></div>
+<p>The run writes its files to <code>parallax-output/synthetic</code> in the current folder. The output is:</p>
+<pre><code>wrote 4 synthetic exposures to parallax-output/synthetic/input
 SYNTHETIC TEST DATA - NOT AN ASTRONOMICAL OBSERVATION
 exposures: 4  detections: 124
 tracklets (&gt;= 4 exposures): 1
@@ -55,41 +46,46 @@ tracklets (&gt;= 4 exposures): 1
   validated: 1
   diagnostic: 0
 control runs: 1000  mean chance tracklets: 0.00
-outputs written to outputs/synthetic_run</code></pre></div>
-<p>The known source is recovered as one track, validated over four exposures.</p>
-<details><summary>Check the result against the known truth</summary>
-<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="check-cmd">Copy</button></div><pre><code id="check-cmd">python scripts/check_expected_results.py synthetic outputs/synthetic_run --truth outputs/synthetic/truth.json</code></pre></div>
-<p>This prints twelve PASS lines, such as the recovered position within one arcsecond and the rate within 2 % of the true rate, and ends with <code>12 of 12 expectations met</code>.</p>
+outputs written to parallax-output/synthetic</code></pre>
+<p>The known source is recovered as one track, validated over four exposures. The verification prints twelve PASS lines, such as the recovered position within one arcsecond and the rate within 2 % of the true rate, and ends with <code>12 of 12 expectations met</code>.</p>
+<details><summary>Git method (Option D) commands</summary>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="synth-git">Copy</button></div><pre><code id="synth-git">python -m asteroid_detection synth --out outputs/synthetic
+python -m asteroid_detection run outputs/synthetic --out outputs/synthetic_run \
+    --known outputs/synthetic/truth_ephemeris.csv --known-name "SYNTHETIC source"
+python scripts/check_expected_results.py synthetic outputs/synthetic_run --truth outputs/synthetic/truth.json</code></pre></div>
 </details>
 </section>
-
 <section id="real-data"><h2>4. Download and reproduce the real observations</h2>
-<div class="gs-note"><p><strong>This step needs internet access</strong> and uses an external astronomical service. It downloads eight FITS files: four Pan-STARRS1 DR2 image cutouts and their masks, about 8.5 MB in total, from the STScI Image Cutout Service. If the service is unavailable, try again later. The synthetic example does not depend on it.</p></div>
-<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="download-cmd">Copy</button></div><pre><code id="download-cmd">python scripts/download_ps1_example.py</code></pre></div>
-<p>The script checks each file against a pixel checksum and checks the header keywords that carry scientific meaning. It prints one line per file, for example:</p>
-<div class="gs-term"><pre><code>downloading rings.v3.skycell.1322.013.wrp.i.55452_45824.fits ...
-ok       rings.v3.skycell.1322.013.wrp.i.55452_45824.fits (pixels and 22 metadata keywords)</code></pre></div>
-<p>Then run the detection on the cutouts:</p>
-<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="real-cmd">Copy</button></div><pre><code id="real-cmd">python -m asteroid_detection run data/ps1_764647 --out outputs/ps1_764647 \
-    --known data/reference/horizons_764647_pan-starrs1_F51.csv --known-name "764647 (2013 EH178)"
-python scripts/check_expected_results.py ps1-764647 outputs/ps1_764647</code></pre></div>
-<p>The output is:</p>
-<div class="gs-term"><pre><code>exposures: 4  detections: 123
+<p>This step needs internet access and uses an external astronomical service. It downloads eight FITS files: four Pan-STARRS1 DR2 image cutouts and their masks, about 8.5 MB in total, from the STScI Image Cutout Service. If the service is unavailable, try again later. The synthetic example does not depend on it.</p>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="download-cmd">Copy</button></div><pre><code id="download-cmd">parallax download</code></pre></div>
+<p>The download checks each file against a pixel checksum and checks the header keywords that carry scientific meaning. It prints one line per file, for example:</p>
+<pre><code>downloading rings.v3.skycell.1322.013.wrp.i.55452_45824.fits ...
+ok       rings.v3.skycell.1322.013.wrp.i.55452_45824.fits (pixels and 22 metadata keywords)</code></pre>
+<p>Then run the detection and check it:</p>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="real-cmd">Copy</button></div><pre><code id="real-cmd">parallax run real
+parallax verify real</code></pre></div>
+<p>The run output is:</p>
+<pre><code>exposures: 4  detections: 123
 tracklets (&gt;= 4 exposures): 2
   known-object recovery: 1
   moving-object candidate: 1
   validated: 1
   diagnostic: 1
 control runs: 1000  mean chance tracklets: 0.00
-outputs written to outputs/ps1_764647</code></pre></div>
+outputs written to parallax-output/real</code></pre>
 <p>The check then prints eleven PASS lines and ends with <code>11 of 11 expectations met</code>.</p>
+<details><summary>Git method (Option D) commands</summary>
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="real-git">Copy</button></div><pre><code id="real-git">python scripts/download_ps1_example.py
+python -m asteroid_detection run data/ps1_764647 --out outputs/ps1_764647 \
+    --known asteroid_detection/resources/reference/horizons_764647_pan-starrs1_F51.csv --known-name "764647 (2013 EH178)"
+python scripts/check_expected_results.py ps1-764647 outputs/ps1_764647</code></pre></div>
+</details>
 <p>The known-object recovery is asteroid 764647. Its track lies 0.35 arcseconds from the JPL Horizons position for the Pan-STARRS1 site. The label is applied after linking, from the reference ephemeris. The track is not found by using that position.</p>
 <p>The moving-object candidate is an unconfirmed track. It is not a discovery.</p>
 <details><summary>Reference positions and data terms</summary>
-<p>The reference is a topocentric JPL Horizons ephemeris, computed for the Pan-STARRS1 site. A geocentric reference differs by 1.6 to 2.2 arcseconds, and the difference is explained in the investigation. The data terms and acknowledgements are in <a href="https://github.com/JoshyTheDev/parallax/blob/v0.1.0/examples/asteroid-detection/DATA.md" target="_blank" rel="noopener noreferrer">DATA.md</a>.</p>
+<p>The reference is a topocentric JPL Horizons ephemeris, computed for the Pan-STARRS1 site. A geocentric reference differs by 1.6 to 2.2 arcseconds, and the difference is explained in the investigation. The data terms and acknowledgements are in <a href="https://github.com/JoshyTheDev/parallax/blob/v0.1.1/examples/asteroid-detection/DATA.md" target="_blank" rel="noopener noreferrer">DATA.md</a>.</p>
 </details>
 </section>
-
 <section id="output"><h2>5. Understand the output</h2>
 <p>Each run writes these files to its output folder:</p>
 <dl class="gs-facts">
@@ -108,19 +104,20 @@ outputs written to outputs/ps1_764647</code></pre></div>
 </ul>
 <p>Every summary states: <em>Nothing in this run is a confirmed discovery.</em></p>
 </section>
-
 <section id="troubleshooting"><h2>6. Troubleshooting and limitations</h2>
 <h3>Common problems</h3>
 <ul class="gs-note-list">
-<li><strong>“No matching distribution found for numpy==2.5.5”:</strong> the Python version is older than 3.12. Create the environment with <code>python3.12</code> or <code>python3.13</code>.</li>
-<li><strong>Real-data tests are skipped:</strong> they need the cutouts. Run the download in step 4. The other tests pass without them.</li>
-<li><strong>The download fails or times out:</strong> the external archive may be unavailable. Try again later. The synthetic example does not need it.</li>
+<li><strong><code>parallax</code> is not found:</strong> with pipx, run <code>pipx ensurepath</code> and open a new terminal. With uv, run <code>uv tool update-shell</code>. With pip, activate the environment first.</li>
+<li><strong>Python 3.11 or older:</strong> the package needs Python 3.12 or 3.13. With pipx, use <code>pipx install --python python3.13 parallax-asteroids</code>. With uv, use <code>uv tool install --python 3.13 parallax-asteroids</code>.</li>
+<li><strong>A required file is missing:</strong> run <code>parallax download</code> first. The command exits with status 3.</li>
+<li><strong>The download fails or times out:</strong> the external archive may be unavailable. Try again later. The command exits with status 4. The synthetic example does not need it.</li>
 </ul>
-<details><summary>Run the tests and all checks</summary>
+<p>Exit status: 0 success; 1 a check failed; 2 an invalid command line; 3 a required file is missing; 4 the archive could not be reached.</p>
+<details><summary>Run the tests (Git method)</summary>
 <div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="test-cmd">Copy</button></div><pre><code id="test-cmd">python -m pip install -r requirements-dev.txt
 python -m pyflakes asteroid_detection tests scripts
 python -m pytest -rs</code></pre></div>
-<p>Without the cutouts, the suite reports 16 passed and 6 skipped. With them, all 22 pass. The routine checks run automatically on every pull request to main and on every push to main. They use synthetic data and need no network access.</p>
+<p>Without the cutouts, the suite reports 33 passed and 7 skipped. With them, 39 pass and 1 is skipped (the installed-package test, which CI runs). The routine checks run automatically on every pull request to main. They use synthetic data and need no network access.</p>
 </details>
 <h3>Scientific limitations</h3>
 <ul class="gs-note-list">
@@ -131,7 +128,6 @@ python -m pytest -rs</code></pre></div>
 <li>Trailed or fast objects, orbit fitting and identification of unknown objects are not handled.</li>
 <li>A detection is not a measurement of an orbit. Astrometry reported to the Minor Planet Center needs a person to check the images, photometry and identification first.</li>
 </ul>
-<p>Full details are in the <a href="https://github.com/JoshyTheDev/parallax/blob/v0.1.0/examples/asteroid-detection/docs/INVESTIGATION.md" target="_blank" rel="noopener noreferrer">investigation</a>, the <a href="https://github.com/JoshyTheDev/parallax/blob/v0.1.0/examples/asteroid-detection/README.md" target="_blank" rel="noopener noreferrer">example README</a> and the <a href="https://github.com/JoshyTheDev/parallax/releases/tag/v0.1.0" target="_blank" rel="noopener noreferrer">v0.1.0 release notes</a>.</p>
+<p>Full details are in the <a href="https://github.com/JoshyTheDev/parallax/blob/v0.1.1/examples/asteroid-detection/docs/INVESTIGATION.md" target="_blank" rel="noopener noreferrer">investigation</a>, the <a href="https://github.com/JoshyTheDev/parallax/blob/v0.1.1/examples/asteroid-detection/README.md" target="_blank" rel="noopener noreferrer">example README</a> and the <a href="https://github.com/JoshyTheDev/parallax/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer">v0.1.1 release notes</a>.</p>
 </section>
-
 </div></div></main><script src="js/copy.js" defer></script><script>ParallaxSite.mount()</script></body></html>
