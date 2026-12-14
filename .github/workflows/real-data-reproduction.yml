@@ -1,0 +1,57 @@
+name: Real-data reproduction (manual)
+
+# Full scientific reproduction on the Pan-STARRS1 cutouts for 764647. It downloads from the
+# STScI cutout service, so it is deliberately NOT run on pull requests or pushes: routine
+# validation must not depend on an external archive. Trigger it from the Actions tab.
+#
+# No outputs are uploaded as artifacts. The PS1-derived images are not redistributed until
+# their terms are verified (see examples/asteroid-detection/LICENSING.md).
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-data-reproduction
+  cancel-in-progress: false
+
+jobs:
+  ps1-764647:
+    name: Download PS1 cutouts and reproduce the 764647 run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: examples/asteroid-detection
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: examples/asteroid-detection/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Download and verify the cutouts (pixel SHA-256 and header metadata)
+        run: python scripts/download_ps1_example.py
+      - name: Real-data tests (fail rather than skip)
+        run: |
+          set -euo pipefail
+          python -m pytest tests/test_real_data.py -rs | tee "$RUNNER_TEMP/real-data-tests.txt"
+          if grep -q '^SKIPPED' "$RUNNER_TEMP/real-data-tests.txt"; then
+            echo "::error::Real-data tests were skipped; the cutouts were not found."
+            exit 1
+          fi
+      - name: Reproduce the documented run
+        run: |
+          python -m asteroid_detection run data/ps1_764647 \
+            --out "$RUNNER_TEMP/ps1_764647" \
+            --known data/reference/horizons_764647_pan-starrs1_F51.csv \
+            --known-name "764647 (2013 EH178)"
+      - name: Check the outputs against the values in the README
+        run: python scripts/check_expected_results.py ps1-764647 "$RUNNER_TEMP/ps1_764647"
