@@ -19,6 +19,8 @@ CSV_TRACKLETS = [
     "tracklet_id", "classification", "known_name", "known_separation_arcsec", "n_exposures",
     "exposures", "mjd_utc_mid", "ra_deg", "dec_deg", "rate_arcsec_per_hour",
     "position_angle_deg", "fit_rms_arcsec", "mean_snr", "min_edge_distance_px",
+    "validation_status", "flagged_exposures", "validated_n_exposures",
+    "validated_rate_arcsec_per_hour", "validated_fit_rms_arcsec",
 ]
 CSV_MEMBERS = [
     "tracklet_id", "exposure", "filter", "mjd_utc", "x_px", "y_px", "ra_deg", "dec_deg",
@@ -59,6 +61,10 @@ def write_tables(result: RunResult, out: Path) -> None:
                 _fmt(tr.ra_deg, 7), _fmt(tr.dec_deg, 7), _fmt(tr.tracklet.rate_arcsec_per_hour, 3),
                 _fmt(tr.tracklet.position_angle_deg, 2), _fmt(tr.tracklet.rms_arcsec, 4),
                 _fmt(tr.tracklet.mean_snr, 2), _fmt(tr.min_edge_distance_px, 1),
+                tr.validation_status, ";".join(tr.flagged_exposures),
+                tr.validated_fit.n_exposures if tr.validated_fit else 0,
+                _fmt(tr.validated_fit.rate_arcsec_per_hour, 3) if tr.validated_fit else "",
+                _fmt(tr.validated_fit.rms_arcsec, 4) if tr.validated_fit else "",
             ])
 
     with (out / "tracklet_members.csv").open("w", newline="", encoding="utf-8") as fh:
@@ -128,6 +134,10 @@ def write_summary(result: RunResult, out: Path, versions: dict[str, str], inputs
                 for label in sorted({t.classification for t in result.tracklets})
             },
             "by_exposure_count": real_counts,
+            "by_validation_status": {
+                status: sum(1 for t in result.tracklets if t.validation_status == status)
+                for status in ("validated", "diagnostic")
+            },
         },
         "control_runs": {
             "description": (
@@ -139,6 +149,9 @@ def write_summary(result: RunResult, out: Path, versions: dict[str, str], inputs
             "tracklets_per_run": controls,
             "mean_tracklets": float(np.mean(controls)) if controls else None,
             "max_tracklets": int(max(controls)) if controls else None,
+            "runs_with_at_least_one_tracklet": int(sum(1 for c in controls if c > 0)),
+            "fraction_runs_with_tracklet": (float(np.mean(np.array(controls) > 0)) if controls else None),
+            "rule_of_three_95pct_upper_bound": (3.0 / len(controls) if controls and not any(controls) else None),
         },
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
@@ -187,7 +200,8 @@ def _frame(result: RunResult, e_index: int, box: tuple[int, int, int, int], scal
             r = 9 * scale / 2
             colour = (255, 196, 64) if tr.classification == "known-object recovery" else (120, 200, 255)
             draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=colour, width=2)
-            draw.text((cx + r + 3, cy - r), tr.tracklet_id, fill=colour, font=font)
+            tag = tr.tracklet_id + (" (diagnostic: mask flag)" if tr.validation_status == "diagnostic" else "")
+            draw.text((cx + r + 3, cy - r), tag, fill=colour, font=font)
     label = f"{er.exposure.name}  {er.exposure.mjd_utc:.5f} MJD (UTC)  {er.exposure.filter_name}"
     draw.rectangle([0, 0, image.width, 14], fill=(0, 0, 0))
     draw.text((4, 2), label, fill=(230, 230, 230), font=font)

@@ -2,19 +2,21 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
 from .align import field_centre, gnomonic, inverse_gnomonic, refine_offsets
 from .detect import DetectionParams, detect_sources
 from .exposures import Exposure
-from .link import LinkParams, Tracklet, link_detections
+from .link import LinkParams, Tracklet, _fit_tracklet, link_detections
 from .screen import bright_halo_mask, static_mask
 from .validate import Ephemeris
 
 KNOWN_RECOVERY = "known-object recovery"
 CANDIDATE = "moving-object candidate"
+VALIDATED = "validated"
+DIAGNOSTIC = "diagnostic"
 
 
 @dataclass(frozen=True)
@@ -25,7 +27,7 @@ class RunConfig:
     halo_radius_px: float = 15.0
     static_radius_arcsec: float = 0.5
     known_match_arcsec: float = 5.0
-    controls: int = 50
+    controls: int = 1000
     control_min_shift_arcsec: float = 20.0
     control_max_shift_arcsec: float = 60.0
     seed: int = 0
@@ -52,6 +54,9 @@ class TrackletResult:
     known_separation_arcsec: float
     classification: str
     min_edge_distance_px: float = float('nan')
+    flagged_exposures: tuple[str, ...] = ()  # exposures whose warp mask flags a member
+    validation_status: str = VALIDATED  # "diagnostic" if any member is flagged
+    validated_fit: Tracklet | None = None  # straight-line fit to unflagged members only
 
 
 @dataclass
@@ -117,8 +122,12 @@ def run_pipeline(
     snr_k = [s[k] for s, k in zip(snr, keep)]
 
     raw = link_detections(xi_k, eta_k, times, snr_k, config.link)
+    pos_k = [np.column_stack([x, y]) for x, y in zip(xi_k, eta_k)]
     tracklets = [
-        _to_result(tr, i, kept_index, detections, exposures, centre_ra, centre_dec, t0, ephemeris, config, known_name)
+        _to_result(
+            tr, i, kept_index, detections, exposures, centre_ra, centre_dec, t0, ephemeris, config, known_name,
+            pos_k, snr_k, times,
+        )
         for i, tr in enumerate(raw, start=1)
     ]
 
@@ -162,8 +171,26 @@ def _to_result(
     ephemeris: Ephemeris | None,
     config: RunConfig,
     known_name: str | None,
+    pos_k: list[np.ndarray],
+    snr_k: list[np.ndarray],
+    times: np.ndarray,
 ) -> TrackletResult:
     members = [(e, int(kept_index[e][i])) for e, i in sorted(tr.members.items())]
+    flagged = [
+        exposures[e].name
+        for e, idx in members
+        if exposures[e].flagged_near(detections[e][idx]["x"], detections[e][idx]["y"])
+    ]
+    # Members of the linked tracklet that are not flagged by the warp mask (kept-row indices).
+    clean: dict[int, int] = {}
+    for e, row in tr.members.items():
+        det = detections[e][int(kept_index[e][row])]
+        if not exposures[e].flagged_near(det["x"], det["y"]):
+            clean[e] = row
+    validated_fit = (
+        _fit_tracklet(clean, pos_k, times, snr_k, replace(config.link, min_exposures=3))
+        if len(clean) >= 3 else None
+    )
     ra, dec = inverse_gnomonic(tr.xi0, tr.eta0, centre_ra, centre_dec)
     mjd_mid = t0 + tr.t_ref / 86400.0
     separation = float("nan")
@@ -188,6 +215,9 @@ def _to_result(
         known_separation_arcsec=separation,
         classification=classification,
         min_edge_distance_px=edge,
+        flagged_exposures=tuple(flagged),
+        validation_status=DIAGNOSTIC if flagged else VALIDATED,
+        validated_fit=validated_fit,
     )
 
 

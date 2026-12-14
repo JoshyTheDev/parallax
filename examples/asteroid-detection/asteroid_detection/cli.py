@@ -23,7 +23,8 @@ def _collect_inputs(items: list[str]) -> list[Path]:
     for item in items:
         p = Path(item)
         if p.is_dir():
-            paths.extend(sorted(p.glob("*.fits")))
+            # Warp masks sit beside their images as mask_<name>.fits; they are not exposures.
+            paths.extend(q for q in sorted(p.glob("*.fits")) if not q.name.startswith("mask_"))
         else:
             paths.append(p)
     if len(paths) < 2:
@@ -73,6 +74,8 @@ def cmd_run(args: argparse.Namespace) -> int:
     print(f"tracklets (>= {min_exposures} exposures): {summary['tracklets']['total']}")
     for label, count in summary["tracklets"]["by_classification"].items():
         print(f"  {label}: {count}")
+    for label, count in summary["tracklets"]["by_validation_status"].items():
+        print(f"  {label}: {count}")
     if result.control_counts:
         mean = summary["control_runs"]["mean_tracklets"]
         print(f"control runs: {len(result.control_counts)}  mean chance tracklets: {mean:.2f}")
@@ -100,7 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--psf-sigma", type=float, default=1.6, help="PSF Gaussian sigma in pixels")
     run.add_argument("--min-exposures", type=int, default=4,
                      help="exposures required per tracklet (default 4; 3 gives more, chance-prone candidates)")
-    run.add_argument("--controls", type=int, default=50, help="random-shift control runs")
+    run.add_argument("--controls", type=int, default=1000, help="random-shift control runs (default 1000)")
     run.add_argument("--seed", type=int, default=0, help="random seed for control runs")
     run.add_argument("--tai-utc", type=float, default=DEFAULT_TAI_MINUS_UTC_S,
                      help="TAI minus UTC in seconds for MJD-OBS (default 34)")

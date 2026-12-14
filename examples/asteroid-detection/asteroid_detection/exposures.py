@@ -28,10 +28,21 @@ class Exposure:
     exptime_s: float
     filter_name: str
     object_name: str = ""
+    flags: np.ndarray | None = None  # True where the archive warp mask sets any bit
 
     @property
     def valid(self) -> np.ndarray:
         return np.isfinite(self.data)
+
+    def flagged_near(self, x: float, y: float, radius: int = 3) -> bool:
+        """True if any pixel within ``radius`` of (x, y) carries a warp-mask flag."""
+        if self.flags is None:
+            return False
+        ny, nx = self.flags.shape
+        ix, iy = int(round(float(x))), int(round(float(y)))
+        window = self.flags[max(0, iy - radius):min(ny, iy + radius + 1),
+                            max(0, ix - radius):min(nx, ix + radius + 1)]
+        return bool(window.any())
 
 
 def load_exposure(path: str | Path, tai_minus_utc_s: float = DEFAULT_TAI_MINUS_UTC_S) -> Exposure:
@@ -56,7 +67,9 @@ def load_exposure(path: str | Path, tai_minus_utc_s: float = DEFAULT_TAI_MINUS_U
     mjd_utc = float(header["MJD-OBS"]) - tai_minus_utc_s / 86400.0
     exptime = float(header.get("EXPTIME", np.nan))
     filter_name = str(header.get("FILTER", "")).strip() or _filter_from_name(path.name)
+    flags = _load_flags(path, data.shape)
     return Exposure(
+        flags=flags,
         name=path.stem,
         path=path,
         data=data,
@@ -66,6 +79,22 @@ def load_exposure(path: str | Path, tai_minus_utc_s: float = DEFAULT_TAI_MINUS_U
         filter_name=filter_name,
         object_name=str(header.get("OBJECT", "")).strip(),
     )
+
+
+def _load_flags(path: Path, shape: tuple[int, int]) -> np.ndarray | None:
+    """Read the warp mask stored next to the image as ``mask_<image name>``, if present.
+
+    In the archive masks, NaN means no flag and any finite non-zero value is a bit
+    field that marks a pixel as affected (for example masked, bad or saturated).
+    """
+    mask_path = path.with_name("mask_" + path.name)
+    if not mask_path.exists():
+        return None
+    with fits.open(mask_path, memmap=False) as hdul:
+        mask = np.array(hdul[0].data, dtype=np.float64)
+    if mask.shape != shape:
+        raise ValueError(f"{mask_path.name}: mask shape does not match the image")
+    return np.isfinite(mask) & (mask != 0)
 
 
 def _filter_from_name(name: str) -> str:
