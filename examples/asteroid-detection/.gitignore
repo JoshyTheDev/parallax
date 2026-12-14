@@ -1,0 +1,8 @@
+# Survey cutouts are downloaded on demand and are not redistributed here.
+data/ps1_764647/*.fits
+# Generated outputs
+outputs/
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

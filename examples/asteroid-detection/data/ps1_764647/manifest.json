@@ -1,0 +1,52 @@
+{
+  "description": "Four Pan-STARRS1 DR2 warp-exposure cutouts (512 x 512 px, 0.25 arcsec/px) around asteroid 764647, 13 September 2010 UT. The cutouts are fetched by scripts/download_ps1_example.py and are not committed to this repository.",
+  "service": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi",
+  "archive": "Pan-STARRS1 Science Consortium data released through the Mikulski Archive for Space Telescopes (MAST), Space Telescope Science Institute",
+  "acknowledgement": "Pan-STARRS1 data products were obtained from the Mikulski Archive for Space Telescopes (MAST). Please cite the PS1 DR2 data release, DOI 10.17909/s0zg-jx37, and the Pan-STARRS1 acknowledgement text at https://outerspace.stsci.edu/display/PANSTARRS/Pan-STARRS1+data+archive+home+page",
+  "time_scale_note": "MJD-OBS in these headers is on the TAI scale; the example subtracts 34 s to obtain UTC (TAI - UTC in 2010). See https://outerspace.stsci.edu/pages/viewpage.action?pageId=442401391",
+  "cutout": {
+    "ra_deg": 0.53542,
+    "dec_deg": 0.39083,
+    "size_px": 512,
+    "projection": "TAN from the warp skycell header; no resampling by the example"
+  },
+  "exposures": [
+    {
+      "filter": "i",
+      "warp_name": "rings.v3.skycell.1322.013.wrp.i.55452_45824.fits",
+      "remote_path": "/rings.v3.skycell/1322/013/rings.v3.skycell.1322.013.wrp.i.55452_45824.fits",
+      "local_name": "cutout_rings.v3.skycell.1322.013.wrp.i.55452_45824.fits",
+      "bytes": 1062720,
+      "pixel_sha256": "e37887d2649d338ab7de74805116877acb481af30b5c3c8d6c8055ab6d7eed81",
+      "file_sha256_note": "not stable: the archive DATE keyword changes on every download"
+    },
+    {
+      "filter": "i",
+      "warp_name": "rings.v3.skycell.1322.013.wrp.i.55452_46962.fits",
+      "remote_path": "/rings.v3.skycell/1322/013/rings.v3.skycell.1322.013.wrp.i.55452_46962.fits",
+      "local_name": "cutout_rings.v3.skycell.1322.013.wrp.i.55452_46962.fits",
+      "bytes": 1062720,
+      "pixel_sha256": "a29fe4027963264a6e4df60d8c6f9797f2dc9395be330afeb470e4ec877e0c19",
+      "file_sha256_note": "not stable: the archive DATE keyword changes on every download"
+    },
+    {
+      "filter": "r",
+      "warp_name": "rings.v3.skycell.1322.013.wrp.r.55452_48303.fits",
+      "remote_path": "/rings.v3.skycell/1322/013/rings.v3.skycell.1322.013.wrp.r.55452_48303.fits",
+      "local_name": "cutout_rings.v3.skycell.1322.013.wrp.r.55452_48303.fits",
+      "bytes": 1062720,
+      "pixel_sha256": "36d4145b1aaab2bc31fce04cb83ceffd2dbbdb9663cf7f623d6dc3c1e402cb8b",
+      "file_sha256_note": "not stable: the archive DATE keyword changes on every download"
+    },
+    {
+      "filter": "r",
+      "warp_name": "rings.v3.skycell.1322.013.wrp.r.55452_49471.fits",
+      "remote_path": "/rings.v3.skycell/1322/013/rings.v3.skycell.1322.013.wrp.r.55452_49471.fits",
+      "local_name": "cutout_rings.v3.skycell.1322.013.wrp.r.55452_49471.fits",
+      "bytes": 1062720,
+      "pixel_sha256": "395cf6095f99d001c448a97e1ee9188b59c8a0862ba56129d9c62f23f33740b8",
+      "file_sha256_note": "not stable: the archive DATE keyword changes on every download"
+    }
+  ],
+  "checksum_note": "pixel_sha256 is the SHA-256 of the FITS image data section (no header). Whole-file hashes change because the header DATE keyword records creation time."
+}
