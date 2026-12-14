@@ -1,0 +1,39 @@
+name: Validate public code and documentation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  markdown-links:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check relative Markdown links and anchors
+        run: python scripts/check_markdown_links.py
+
+  example-tests:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: examples/asteroid-detection
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: examples/asteroid-detection/requirements-dev.txt
+      - name: Install pinned dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: python -m pyflakes asteroid_detection tests scripts
+      - name: Tests (synthetic data only; the downloaded PS1 cutouts are not stored in the repository)
+        run: python -m pytest
