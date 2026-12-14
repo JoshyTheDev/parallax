@@ -24,11 +24,6 @@
 [Standalone example](examples/asteroid-detection/README.md) · [Discussions](https://github.com/JoshyTheDev/parallax/discussions) · [Roadmap](ROADMAP.md) · [Development log](CHANGELOG.md) · [Feedback](CONTRIBUTING.md) · [Validation](docs/validation.md) · [Benchmarks](docs/benchmarks.md)
 
 ### What Parallax can do
-<p align="center">
-  <img src="docs/images/asteroid.gif" alt="Four Pan-STARRS1 exposures of asteroid 764647 from 13 September 2010, with the first marked as excluded" width="43.5%">
-  <img src="docs/images/764647-orbit.gif" alt="One orbit of asteroid 764647 around the Sun, with the orbits of Earth and Mars" width="50%">
-</p>
-
 **Asteroid 764647 (2013 EH178)** appears in four Pan-STARRS1 exposures from 13 September 2010. The timing audit retained **three observations** and excluded the first exposure because a detector mask flag crosses the source footprint. The animation shows that frame for context and marks it as excluded. The three retained observations precede the earliest public Minor Planet Center (MPC) record by about two and a half years. They support a **potential precovery** of a known asteroid.
 
 <details>
@@ -89,11 +84,6 @@ It links moving detections across exposures, checks the original images, identif
     <img alt="Parallax detection and validation pipeline" src="docs/images/parallax-pipeline-light.svg" width="100%">
   </picture>
 </p>
-
-<p align="center">
-  <img src="docs/images/science-panel.png" alt="Historical Parallax Science interface with pre-audit search statistics and candidate classifications" width="100%">
-</p>
-<p align="center"><sub>Historical Science interface from 12 December 2026, before the Pan-STARRS1 timing correction. The screenshot preserves the original counts, classifications and time labels.</sub></p>
 
 ---
 
