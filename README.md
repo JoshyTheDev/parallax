@@ -46,12 +46,14 @@ The orbit animation shows the known orbit from NASA/JPL Horizons and marks the t
 **[examples/asteroid-detection](examples/asteroid-detection/README.md)** is a small Python program that runs on an ordinary computer in seconds. It detects point sources independently in four real Pan-STARRS1 exposures of asteroid 764647, links them into a straight-line tracklet and labels the result against a reference ephemeris. It needs no paid service, API key or AI model, and it contains no part of the private Parallax application.
 
 ```bash
-cd examples/asteroid-detection
-pip install -r requirements.txt
-python scripts/download_ps1_example.py
-python -m asteroid_detection run data/ps1_764647 --out outputs/ps1_764647 \
-    --known data/reference/horizons_764647_pan-starrs1_F51.csv --known-name "764647 (2013 EH178)"
+pipx install parallax-asteroids      # or: uv tool install parallax-asteroids, or pip install parallax-asteroids
+parallax run synthetic               # offline, on generated test data
+parallax download                    # about 8.5 MB of Pan-STARRS1 cutouts; needs internet
+parallax run real
+parallax verify real
 ```
+
+The package needs Python 3.12 or 3.13. Its automated checks run on Linux, macOS and Windows. The [installation guide](examples/asteroid-detection/README.md#install) also covers the Git source as an alternative, and the [release notes](https://github.com/JoshyTheDev/parallax/releases/tag/v0.1.1) list the changes in v0.1.1.
 
 The example recovers the known object within 0.4 arcseconds of its topocentric reference position, with a fit residual of 0.05 arcseconds across four exposures. The first exposure is flagged by a detector-mask bit and is reported as diagnostic only. The example also reports one unconfirmed candidate. Neither result is a new discovery. The example does not publish its animation, because the redistribution terms for the Pan-STARRS1 images were not verified. The [example README](examples/asteroid-detection/README.md) describes the method, its limits and the control experiment that estimates chance alignments.
 
