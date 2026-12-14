@@ -1,39 +1,95 @@
 name: Validate public code and documentation
 
+# Routine checks. These run without network access to any astronomical archive, use only
+# synthetic or committed data, and need no repository secrets, so they work for fork pull requests.
+# The full real-data reproduction is in real-data-reproduction.yml and is triggered manually.
+
 on:
   pull_request:
+    branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: validate-public-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   markdown-links:
+    name: Markdown links and anchors
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
       - name: Check relative Markdown links and anchors
         run: python scripts/check_markdown_links.py
 
   example-tests:
+    name: Example lint and tests (Python ${{ matrix.python-version }})
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # numpy 2.5.5 (pinned) publishes wheels for 3.12 and 3.13 only.
+        python-version: ["3.12", "3.13"]
     defaults:
       run:
         working-directory: examples/asteroid-detection
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: "3.13"
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
           cache: pip
           cache-dependency-path: examples/asteroid-detection/requirements-dev.txt
       - name: Install pinned dependencies
-        run: pip install -r requirements-dev.txt
-      - name: Lint
+        run: python -m pip install -r requirements-dev.txt
+      - name: Lint (pyflakes)
         run: python -m pyflakes asteroid_detection tests scripts
-      - name: Tests (synthetic data only; the downloaded PS1 cutouts are not stored in the repository)
-        run: python -m pytest
+      - name: Tests (the real-data tests skip because the PS1 cutouts are not stored in the repository)
+        run: python -m pytest -rs
+      - name: Tests must not modify tracked or untracked files
+        run: test -z "$(git status --porcelain --untracked-files=all)"
+
+  synthetic-example:
+    name: Synthetic example run and expected results
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: examples/asteroid-detection
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: examples/asteroid-detection/requirements.txt
+      - name: Install runtime dependencies only
+        run: python -m pip install -r requirements.txt
+      - name: Generate the labelled synthetic dataset
+        run: python -m asteroid_detection synth --out "$RUNNER_TEMP/synthetic"
+      - name: Run the pipeline with the README command
+        run: |
+          python -m asteroid_detection run "$RUNNER_TEMP/synthetic" \
+            --out "$RUNNER_TEMP/synthetic_run" \
+            --known "$RUNNER_TEMP/synthetic/truth_ephemeris.csv" \
+            --known-name "SYNTHETIC source"
+      - name: Check the outputs against the known truth
+        run: |
+          python scripts/check_expected_results.py synthetic "$RUNNER_TEMP/synthetic_run" \
+            --truth "$RUNNER_TEMP/synthetic/truth.json"
