@@ -51,7 +51,7 @@ jobs:
         run: |
           python -m asteroid_detection run data/ps1_764647 \
             --out "$RUNNER_TEMP/ps1_764647" \
-            --known data/reference/horizons_764647_pan-starrs1_F51.csv \
+            --known asteroid_detection/resources/reference/horizons_764647_pan-starrs1_F51.csv \
             --known-name "764647 (2013 EH178)"
       - name: Check the outputs against the values in the README
         run: python scripts/check_expected_results.py ps1-764647 "$RUNNER_TEMP/ps1_764647"

@@ -17,9 +17,9 @@ main-belt object at this distance.
 
 We queried Horizons again for the Pan-STARRS1 site (`CENTER='F51'`, geodetic longitude 203.7441° E, latitude
 20.7072° N, altitude 3.076 km). The file is
-[data/reference/horizons_764647_pan-starrs1_F51.csv](../data/reference/horizons_764647_pan-starrs1_F51.csv).
+[asteroid_detection/resources/reference/horizons_764647_pan-starrs1_F51.csv](../asteroid_detection/resources/reference/horizons_764647_pan-starrs1_F51.csv).
 The geocentric file is kept only for comparison, as
-[data/reference/horizons_764647_geocentric.csv](../data/reference/horizons_764647_geocentric.csv).
+[asteroid_detection/resources/reference/horizons_764647_geocentric.csv](../asteroid_detection/resources/reference/horizons_764647_geocentric.csv).
 
 Residuals of the detected position at each exposure mid-time (MJD-OBS minus 34 s), in arcsec, offset =
 (ΔRA·cos δ, ΔDec) of the detection minus the ephemeris:

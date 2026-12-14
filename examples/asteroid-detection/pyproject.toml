@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "parallax-asteroids"
+version = "0.1.1"
+description = "Standalone asteroid detection example from the Parallax project: independent detection, linking and chance-coincidence controls on archival FITS images."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSING.md"]
+requires-python = ">=3.12"
+authors = [{ name = "JoshyTheDev" }]
+keywords = ["astronomy", "asteroids", "astrometry", "fits", "moving objects", "reproducibility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "astropy>=8.0.3,<9",
+    "numpy>=2.5.5,<3",
+    "pillow>=13.0.0,<14",
+]
+
+[project.scripts]
+parallax = "asteroid_detection.cli:parallax_main"
+
+[project.urls]
+Homepage = "https://joshythedev.github.io/parallax/"
+Repository = "https://github.com/JoshyTheDev/parallax"
+Documentation = "https://github.com/JoshyTheDev/parallax/tree/main/examples/asteroid-detection"
+Changelog = "https://github.com/JoshyTheDev/parallax/releases"
+Issues = "https://github.com/JoshyTheDev/parallax/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["asteroid_detection"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/asteroid_detection",
+    "/tests",
+    "/scripts",
+    "/docs",
+    "/README.md",
+    "/DATA.md",
+    "/LICENSE",
+    "/LICENSING.md",
+    "/pytest.ini",
+    "/requirements*.txt",
+    "/requirements-lock.txt",
+]

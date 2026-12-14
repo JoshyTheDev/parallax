@@ -93,3 +93,122 @@ jobs:
         run: |
           python scripts/check_expected_results.py synthetic "$RUNNER_TEMP/synthetic_run" \
             --truth "$RUNNER_TEMP/synthetic/truth.json"
+
+  # ---- Packaging: the distributions, and the installed command on each platform. ----
+  # These jobs are not yet required by branch protection. Add them once they have passed on main.
+
+  package-build:
+    name: Build and inspect the package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: examples/asteroid-detection
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Build the source distribution and the wheel
+        run: |
+          python -m pip install build==1.6.1
+          python -m build --outdir "$RUNNER_TEMP/dist"
+      - name: Inspect the contents
+        run: python scripts/inspect_package.py "$RUNNER_TEMP/dist"
+      - name: Install the wheel into a clean environment and run it outside the checkout
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install "$RUNNER_TEMP"/dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/venv/bin/parallax" --version
+          "$RUNNER_TEMP/venv/bin/parallax" run synthetic --out "$RUNNER_TEMP/work/synthetic"
+          "$RUNNER_TEMP/venv/bin/parallax" verify synthetic --out "$RUNNER_TEMP/work/verify"
+
+  installed-cli:
+    name: Installed CLI (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        python-version: ["3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: examples/asteroid-detection
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Create a clean environment and install from this checkout
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/venv"
+          if [ "$RUNNER_OS" = "Windows" ]; then BIN="$RUNNER_TEMP/venv/Scripts"; else BIN="$RUNNER_TEMP/venv/bin"; fi
+          echo "VENV_BIN=$BIN" >> "$GITHUB_ENV"
+          "$BIN/python" -m pip install --upgrade pip
+          "$BIN/python" -m pip install "$GITHUB_WORKSPACE/examples/asteroid-detection" pytest==9.2.0
+      - name: Run every documented command from outside the checkout
+        run: |
+          set -uo pipefail
+          cd "$RUNNER_TEMP"
+          "$VENV_BIN/parallax" --help > /dev/null
+          "$VENV_BIN/parallax" --version
+          "$VENV_BIN/parallax" run synthetic --out "$RUNNER_TEMP/work/synthetic"
+          "$VENV_BIN/parallax" verify synthetic --out "$RUNNER_TEMP/work/verify"
+          # Without the downloaded cutouts, the real-data commands must stop with exit code 3.
+          for cmd in "run real" "verify real"; do
+            set +e
+            "$VENV_BIN/parallax" $cmd --data-dir "$RUNNER_TEMP/no-data" --out "$RUNNER_TEMP/work/real"
+            status=$?
+            set -e
+            if [ "$status" -ne 3 ]; then echo "expected exit 3 from 'parallax $cmd', got $status"; exit 1; fi
+          done
+      - name: Packaging tests against the installed command
+        run: |
+          "$VENV_BIN/python" -m pytest tests/test_cli.py tests/test_package.py -q -rs
+
+  installers:
+    name: Install with pipx and uv (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install with pipx
+        run: |
+          set -euo pipefail
+          python -m pip install pipx==1.21.4
+          export PIPX_HOME="$RUNNER_TEMP/pipx-home" PIPX_BIN_DIR="$RUNNER_TEMP/pipx-bin"
+          python -m pipx install "$GITHUB_WORKSPACE/examples/asteroid-detection"
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/pipx-bin/parallax" --version
+          "$RUNNER_TEMP/pipx-bin/parallax" run synthetic --out "$RUNNER_TEMP/pipx-work"
+      - name: Install with uv
+        run: |
+          set -euo pipefail
+          python -m pip install uv==0.13.15
+          export UV_TOOL_DIR="$RUNNER_TEMP/uv-tools" UV_TOOL_BIN_DIR="$RUNNER_TEMP/uv-bin"
+          uv tool install "$GITHUB_WORKSPACE/examples/asteroid-detection"
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/uv-bin/parallax" --version
+          "$RUNNER_TEMP/uv-bin/parallax" run synthetic --out "$RUNNER_TEMP/uv-work"
