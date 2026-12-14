@@ -1,0 +1,58 @@
+/* Get started: command blocks and the homepage quick start. Reuses the site tokens. */
+
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* Terminal-style command block: a header row with the copy button, then a scrolling code area. */
+.gs-term { margin:20px 0 12px; border:1px solid var(--line); border-radius:6px; background:#08090B; max-width:100%; min-width:0; }
+.gs-term-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 8px 6px 16px; border-bottom:1px solid var(--line); font:500 12px var(--font-ui, system-ui, sans-serif); color:var(--fg-3); }
+.gs-term pre { margin:0; padding:16px 18px 18px; overflow-x:auto; font:14px/1.7 var(--font-mono, ui-monospace, monospace); color:#E6EDF3; white-space:pre; tab-size:2; }
+.gs-term code { font:inherit; color:inherit; }
+.gs-term .copy { height:30px; min-width:72px; padding:0 12px; font-size:12px; flex:none; }
+.gs-live { font-size:12px; color:var(--site-gold); min-height:1em; }
+
+/* Homepage quick start, sitting in the existing closing section. */
+.gs-quick { text-align:left; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:48px; align-items:start; }
+.gs-quick h2 { font-size:40px; letter-spacing:-.02em; margin:0 0 16px; }
+.gs-quick .gs-lead { margin:0; max-width:44ch; color:var(--fg-2); font-size:17px; line-height:1.7; }
+.gs-quick .gs-status { margin:18px 0 0; font-size:14px; color:var(--fg-3); }
+.gs-quick .gs-status a { color:var(--site-gold); }
+.gs-quick .actions { margin-top:26px; justify-content:flex-start; }
+.gs-quick .gs-term { margin:0; }
+.gs-quick .gs-term-note { margin:12px 0 0; font-size:13px; color:var(--fg-3); line-height:1.6; }
+
+/* Get started page: sequential numbered guide. */
+.gs-page .article-head p.gs-intro { color:var(--fg-2); }
+.gs-note { margin:18px 0; padding:14px 18px; border-left:2px solid var(--site-gold); background:rgba(201,174,115,.06); color:var(--fg-1); font-size:15px; line-height:1.7; }
+.gs-note p { margin:0; }
+.gs-page details summary { font-size:15px; color:var(--fg-1); }
+.gs-page details[open] summary { margin-bottom:12px; }
+.gs-page details > *:not(summary) { color:var(--fg-2); }
+.gs-page .gs-facts { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:8px 20px; margin:12px 0 0; font-size:15px; }
+.gs-page .gs-facts dt { color:var(--fg-3); }
+.gs-page .gs-facts dd { margin:0; color:var(--fg-2); }
+.gs-page .gs-note-list li { margin-bottom:8px; }
+
+@media (max-width:900px) {
+  .gs-quick { grid-template-columns:1fr; gap:28px; }
+  .gs-quick h2 { font-size:30px; }
+}
+@media (max-width:600px) {
+  .gs-quick h2 { font-size:26px; }
+  .gs-term pre { font-size:13px; padding:14px 14px 16px; }
+  .gs-term-head { padding-left:12px; }
+  .gs-page .gs-facts { grid-template-columns:1fr; gap:2px 0; }
+  .gs-page .gs-facts dd { margin-bottom:10px; }
+}
+@media (prefers-reduced-motion:reduce) { .copy { transition:none; } }
+
+/* Article layout: the contents column stacks above the text on narrow screens, so nothing is clipped. */
+@media (max-width:900px) {
+  .gs-page .article-layout { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .gs-page .article-toc { position:static; flex-direction:row; flex-wrap:wrap; border-left:0; padding-left:0; gap:8px 18px; }
+  .gs-page .article-body { min-width:0; }
+}
+
+/* Quick start columns may shrink below their content, so long command lines scroll inside the block. */
+.gs-quick, .gs-quick > div { min-width:0; max-width:100%; }
+.gs-quick .actions { flex-wrap:wrap; }
+.gs-quick .btn { flex:0 1 auto; }
