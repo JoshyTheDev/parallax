@@ -44,33 +44,42 @@ The offset analysis, the T002 check and the control-statistics limits are in
 
 ## Install
 
-Requires Python 3.12 or newer (numpy 2.5.5 publishes wheels for 3.12 and 3.13). Tested with Python 3.13 on Linux.
+The example is a Python package named `parallax-asteroids`. It installs one command, `parallax`.
+Python 3.12 or 3.13 is required (numpy 2.5.5 has no 3.11 wheels). Linux is the verified platform.
+
+From a checkout of this repository, using any of these:
 
 ```bash
-cd examples/asteroid-detection
-python3 -m venv .venv
-. .venv/bin/activate                      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt           # numpy 2.5.5, astropy 8.0.3, pillow 13.0.0
+pipx install .                 # isolated install, recommended for command-line use
+uv tool install .              # the same, with uv
+pip install .                  # into the current Python environment or virtual environment
+parallax --version
 ```
 
-For the tests as well: `pip install -r requirements-dev.txt`. The full set of versions used in testing is in
-[requirements-lock.txt](requirements-lock.txt).
+Installation puts the package and its pinned dependencies in an isolated or chosen environment. It
+writes nothing else. The pinned versions used for the documented outputs are in
+[requirements-lock.txt](requirements-lock.txt); `pip install -r requirements.txt` in a virtual
+environment reproduces them exactly.
+
+Once the package is published to PyPI, the same commands work with `parallax-asteroids` in place of `.`.
+Until then, use a checkout as above.
 
 ## Run the real-data demonstration
 
+The Pan-STARRS1 cutouts are not stored in the package. `parallax download` fetches them from the STScI
+cutout service (about 8.5 MB, needs internet access) and verifies each file.
+
 ```bash
-python scripts/download_ps1_example.py     # fetches 4 image cutouts and 4 masks (about 8.5 MB) and verifies them
-python -m asteroid_detection run data/ps1_764647 \
-    --out outputs/ps1_764647 \
-    --known data/reference/horizons_764647_pan-starrs1_F51.csv \
-    --known-name "764647 (2013 EH178)"
+parallax download                 # fetch and verify the 8 cutouts into ./parallax-data/ps1_764647
+parallax run real                 # detect and link on those cutouts; outputs to ./parallax-output/real
+parallax verify real              # check the files, run the example, and check the documented results
 ```
 
-The download script checks each file in two ways: the SHA-256 of the pixel data, and the header
-keywords that carry scientific meaning (WCS, `MJD-OBS`, `EXPTIME`, filter, observatory position). See
+`parallax download` checks each file in two ways: the SHA-256 of the pixel data, and the header keywords
+that carry scientific meaning (WCS, `MJD-OBS`, `EXPTIME`, filter, observatory position). See
 [DATA.md](DATA.md#verification-of-downloaded-files).
 
-Expected console output (reproducible; see [Verification](#verification)):
+Expected console output of `parallax run real` (reproducible; see [Verification](#verification)):
 
 ```text
 exposures: 4  detections: 123
@@ -80,10 +89,10 @@ tracklets (>= 4 exposures): 2
   validated: 1
   diagnostic: 1
 control runs: 1000  mean chance tracklets: 0.00
-outputs written to outputs/ps1_764647
+outputs written to parallax-output/real
 ```
 
-Key rows of `outputs/ps1_764647/tracklets.csv`:
+Key rows of `parallax-output/real/tracklets.csv`:
 
 | tracklet | classification | validation | exposures | rate (arcsec/h) | PA (°) | fit RMS (arcsec) | mean S/N | separation from reference (arcsec) |
 |---|---|---|---|---|---|---|---|---|
@@ -106,15 +115,14 @@ Key rows of `outputs/ps1_764647/tracklets.csv`:
 A labelled synthetic dataset with a known answer lets you run the whole pipeline offline:
 
 ```bash
-python -m asteroid_detection synth --out outputs/synthetic
-python -m asteroid_detection run outputs/synthetic --out outputs/synthetic_run \
-    --known outputs/synthetic/truth_ephemeris.csv --known-name "SYNTHETIC source"
+parallax run synthetic            # writes ./parallax-output/synthetic (input FITS in input/)
+parallax verify synthetic         # the same run, then checks it against the known truth
 ```
 
 Every synthetic file is labelled `SYNTHETIC TEST DATA - NOT AN ASTRONOMICAL OBSERVATION`, including the
 images and the summary. The output reports a single known-object recovery with a rate of 24.99 arcsec/h
 against a true 25.0 arcsec/h, and a separation of 0.09 arcsec from the true position. The synthetic run has no mask files, so every
-tracklet is validated.
+tracklet is validated. Neither synthetic command needs internet access.
 
 ## Outputs
 
@@ -128,13 +136,30 @@ tracklet is validated.
 
 Column definitions are in [docs/OUTPUT_FORMAT.md](docs/OUTPUT_FORMAT.md).
 
-## Command-line options
+## Command-line reference
 
 ```text
-python -m asteroid_detection run INPUT... --out DIR
-    [--known EPHEMERIS.csv] [--known-name NAME]
-    [--snr 5] [--psf-sigma 1.6] [--min-exposures 4]
-    [--controls 1000] [--seed 0] [--tai-utc 34] [--no-images] [--no-gif]
+parallax --version
+parallax run synthetic  [--out DIR] [--controls N] [--seed N] [--no-images] [--no-gif]
+parallax run real       [--data-dir DIR] [--out DIR] [--controls N] [--seed N] [--no-images] [--no-gif]
+parallax download       [--data-dir DIR]
+parallax verify synthetic [--out DIR]
+parallax verify real    [--data-dir DIR] [--out DIR]
+```
+
+Defaults: outputs go to `./parallax-output/...` and downloads to `./parallax-data/ps1_764647`, in the
+directory you run the command from. The installed package never writes into its own folder.
+
+Exit codes: `0` success; `1` a check failed, or a file did not match its checksum or metadata; `2` an
+invalid command line; `3` a required file is missing (run `parallax download` first); `4` the archive could
+not be reached.
+
+The earlier module interface still works, and runs the pipeline on any FITS files:
+
+```text
+python -m asteroid_detection run INPUT... --out DIR [--known EPHEMERIS.csv] [--known-name NAME]
+    [--snr 5] [--psf-sigma 1.6] [--min-exposures 4] [--controls 1000] [--seed 0] [--tai-utc 34]
+    [--no-images] [--no-gif]
 ```
 
 `INPUT` is a list of FITS files or a directory containing `*.fits`. Files named `mask_<image>` are
@@ -149,13 +174,11 @@ setting. See [docs/INVESTIGATION.md](docs/INVESTIGATION.md#chance-alignment-cont
 python -m pip install -r requirements-dev.txt
 python -m pyflakes asteroid_detection tests scripts
 python -m pytest -rs
-python -m asteroid_detection synth --out outputs/synthetic
-python -m asteroid_detection run outputs/synthetic --out outputs/synthetic_run \
-    --known outputs/synthetic/truth_ephemeris.csv --known-name "SYNTHETIC source"
-python scripts/check_expected_results.py synthetic outputs/synthetic_run --truth outputs/synthetic/truth.json
+parallax run synthetic
+parallax verify synthetic        # or: python scripts/check_expected_results.py synthetic RUN_DIR --truth TRUTH_JSON
 ```
 
-The suite contains 22 tests. It covers WCS projection, registration, detection accuracy on simulated
+The suite contains 40 tests. It covers WCS projection, registration, detection accuracy on simulated
 sources, linking, screening, time handling, mask flags, the command-line interface and an end-to-end run
 on synthetic data with a known answer. When the cutouts are present it also checks the pixel checksums,
 the header metadata, the WCS centring, the 764647 recovery and the mask-based validation labels.
@@ -171,9 +194,9 @@ reproduce the scientific result on the survey data. The full reproduction downlo
 cutouts and masks, verifies them, runs the six real-data tests and the documented 764647 run, and checks
 the counts against the values in this README. It is in `.github/workflows/real-data-reproduction.yml` and
 is started by hand from the Actions tab, because it depends on the STScI cutout service being available.
-Locally, run `python scripts/download_ps1_example.py` and then the commands in
+Locally, run `parallax download`, then `parallax verify real`. The equivalent steps in the source tree are
 [Run the real-data demonstration](#run-the-real-data-demonstration), followed by
-`python scripts/check_expected_results.py ps1-764647 outputs/ps1_764647`.
+`python scripts/download_ps1_example.py` and `python scripts/check_expected_results.py ps1-764647 RUN_DIR`.
 
 ## Validation and limits
 
@@ -202,18 +225,19 @@ Center, a human must check the images, the photometry and the identification.
 
 Results recorded for this version (Python 3.13, numpy 2.5.5, astropy 8.0.3, Pillow 13.0.0):
 
-- `python -m pytest`: 22 passed.
+- `python -m pytest` with the cutouts present: 39 passed, 1 skipped (the installed-package test runs only in
+  the CI install job). Without the cutouts: 33 passed, 7 skipped.
 - `python -m pyflakes asteroid_detection tests scripts`: no warnings.
 - Real-data run: as shown above.
 - The downloaded cutouts and masks match the pixel SHA-256 values and the header metadata in
-  [data/ps1_764647/manifest.json](data/ps1_764647/manifest.json).
+  [asteroid_detection/resources/ps1_764647/manifest.json](asteroid_detection/resources/ps1_764647/manifest.json).
 
 ## Attribution and licence
 
 - Pan-STARRS1 DR2 data are obtained from MAST, Space Telescope Science Institute. See [DATA.md](DATA.md)
   for the required acknowledgement and citation.
 - The reference ephemeris is from NASA/JPL Horizons. See the header of
-  [data/reference/horizons_764647_pan-starrs1_F51.csv](data/reference/horizons_764647_pan-starrs1_F51.csv).
+  [asteroid_detection/resources/reference/horizons_764647_pan-starrs1_F51.csv](asteroid_detection/resources/reference/horizons_764647_pan-starrs1_F51.csv).
 - **Licence.** The code in this directory is released under the MIT licence ([LICENSE](LICENSE)). The
   documentation is released under CC BY 4.0. Third-party data keep their own terms. The full scope is in
   [LICENSING.md](LICENSING.md).

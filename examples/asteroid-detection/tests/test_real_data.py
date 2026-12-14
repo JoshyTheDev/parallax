@@ -1,11 +1,12 @@
 """Checks on the downloaded Pan-STARRS1 cutouts for asteroid 764647.
 
-Skipped unless scripts/download_ps1_example.py has been run. Nothing here needs network access.
+Skipped unless the cutouts have been downloaded (parallax download, or scripts/download_ps1_example.py). Nothing here needs network access.
 The tests verify the pixels and the scientifically relevant header metadata against the
 manifest, then check the recovery result and the mask-based validation labels.
 """
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -15,12 +16,15 @@ from asteroid_detection.pipeline import CANDIDATE, DIAGNOSTIC, KNOWN_RECOVERY, V
 from asteroid_detection.validate import Ephemeris
 from scripts.download_ps1_example import check_metadata, pixel_sha256
 
+from asteroid_detection.resources import PS1_MANIFEST, REFERENCE_TOPOCENTRIC
+
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "ps1_764647"
-MANIFEST = json.loads((DATA / "manifest.json").read_text())
+# Downloaded cutouts: the repository default, or the folder named by PARALLAX_DATA_DIR.
+DATA = Path(os.environ.get("PARALLAX_DATA_DIR", ROOT / "data" / "ps1_764647"))
+MANIFEST = json.loads(PS1_MANIFEST.read_text())
 IMAGES = [DATA / e["local_name"] for e in MANIFEST["exposures"]]
 MASKS = [DATA / e["mask_local_name"] for e in MANIFEST["exposures"]]
-REFERENCE = ROOT / "data" / "reference" / "horizons_764647_pan-starrs1_F51.csv"
+REFERENCE = REFERENCE_TOPOCENTRIC
 
 pytestmark = pytest.mark.skipif(
     not all(f.exists() for f in IMAGES + MASKS),

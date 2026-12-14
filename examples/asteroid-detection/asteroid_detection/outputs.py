@@ -93,7 +93,7 @@ def write_summary(result: RunResult, out: Path, versions: dict[str, str], inputs
         "label": (
             "SYNTHETIC TEST DATA - NOT AN ASTRONOMICAL OBSERVATION"
             if result.synthetic
-            else "Pan-STARRS1 DR2 warp cutouts (see ../data/ps1_764647/manifest.json for attribution)"
+            else "Pan-STARRS1 DR2 warp cutouts (see asteroid_detection/resources/ps1_764647/manifest.json for attribution)"
         ),
         "classification_note": (
             "Tracklets are candidates from independent detection and linking. A tracklet labelled "
