@@ -17,7 +17,7 @@
 
 ---
 
-[Roadmap](ROADMAP.md) · [Development log](CHANGELOG.md) · [Feedback](CONTRIBUTING.md) · [Validation](docs/validation.md) · [Benchmarks](docs/benchmarks.md)
+[Standalone example](examples/asteroid-detection/README.md) · [Discussions](https://github.com/JoshyTheDev/parallax/discussions) · [Roadmap](ROADMAP.md) · [Development log](CHANGELOG.md) · [Feedback](CONTRIBUTING.md) · [Validation](docs/validation.md) · [Benchmarks](docs/benchmarks.md)
 
 ### What Parallax can do
 <p align="center">
@@ -39,6 +39,26 @@ The four exposures span about 52 minutes. The gold circle marks the position in 
 The orbit animation shows the known orbit from NASA/JPL Horizons and marks the two observation dates. The case awaits external scientific review. The observations have not been submitted to the MPC.
 
 </details>
+
+---
+
+### Try it yourself: standalone detection example
+
+**[examples/asteroid-detection](examples/asteroid-detection/README.md)** is a small Python program that runs on an ordinary computer in seconds. It detects point sources independently in four real Pan-STARRS1 exposures of asteroid 764647, links them into a straight-line tracklet and labels the result against a reference ephemeris. It needs no paid service, API key or AI model, and it contains no part of the private Parallax application.
+
+```bash
+cd examples/asteroid-detection
+pip install -r requirements.txt
+python scripts/download_ps1_example.py
+python -m asteroid_detection run data/ps1_764647 --out outputs/ps1_764647 \
+    --known data/reference/horizons_764647.csv --known-name "764647 (2013 EH178)"
+```
+
+<p align="center">
+  <img src="examples/asteroid-detection/docs/images/764647-example-output.gif" alt="Four Pan-STARRS1 exposures of asteroid 764647 with the example's detections marked: a known-object recovery in gold and an unconfirmed candidate in blue" width="40%">
+</p>
+
+The example recovers the known object, with a residual of 0.05 arcseconds across four exposures, and reports one unconfirmed candidate. Neither result is a new discovery. The [example README](examples/asteroid-detection/README.md) describes the method, its limits and the control experiment that estimates chance alignments.
 
 ---
 
@@ -108,4 +128,12 @@ The standalone production installation runs within one CPU core and 1 GB of memo
 - **IAU Minor Planet Center:** published observations, used for comparison only.
 - **Find_Orb:** Bill Gray (Project Pluto), with the JPL DE430 planetary ephemeris.
 
-The detection animation and candidate thumbnails use Pan-STARRS1 DR2 warp images obtained from MAST, with position markers added by Parallax. The orbit animation was generated from NASA/JPL Horizons positions. The wordmark uses Inter (SIL Open Font License).
+The detection animation and candidate thumbnails use Pan-STARRS1 DR2 warp images obtained from MAST, with position markers added by Parallax. The orbit animation was generated from NASA/JPL Horizons positions. The standalone example downloads its own small set of the same Pan-STARRS1 cutouts and its own JPL Horizons reference ephemeris; see [examples/asteroid-detection/DATA.md](examples/asteroid-detection/DATA.md). The wordmark uses Inter (SIL Open Font License).
+
+---
+
+### Get involved
+
+- Questions, ideas and results from the example are welcome in [Discussions](https://github.com/JoshyTheDev/parallax/discussions).
+- Scientific corrections and reproducibility problems: see [how to report them](CONTRIBUTING.md#reporting-a-scientific-inaccuracy).
+- If Parallax or the example is interesting to you, a star on GitHub helps other people find it.

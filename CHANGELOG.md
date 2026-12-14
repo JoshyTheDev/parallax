@@ -1,5 +1,9 @@
 # Development log
 
+## 14 December 2026
+- Added a standalone, reproducible detection example that uses four real Pan-STARRS1 cutouts of asteroid 764647. It runs on CPU with NumPy, Astropy and Pillow, includes random-shift controls and 18 tests, and labels its results as known-object recovery or moving-object candidate.
+- Added community guidance on reporting scientific inaccuracies, and automated checks for the example and public Markdown.
+
 ## 13 December 2026
 - Documented interim corrected-time audit and historical benchmark limitations.
 
