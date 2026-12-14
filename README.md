@@ -6,8 +6,7 @@
 </p>
 
 <p align="center">
-  An independent astronomical research project exploring the autonomous detection<br>
-  and recovery of solar system objects in archival survey data.
+  Autonomous asteroid detection and recovery from archival telescope imagery.
 </p>
 
 > [!NOTE]
@@ -17,6 +16,8 @@
 > **[Try the Parallax demo](https://joshythedev.github.io/parallax/)**. Explore the real interface with a recorded research run from 12 December 2026: the live research feed, candidate objects, the asteroid 764647 potential precovery case, and the orbit and observation viewers. The demo is read-only and is not connected to the live system.
 
 ---
+
+[Roadmap](ROADMAP.md) · [Development log](CHANGELOG.md) · [Feedback](CONTRIBUTING.md) · [Validation](docs/validation.md) · [Benchmarks](docs/benchmarks.md)
 
 ### What Parallax can do
 <p align="center">
@@ -76,60 +77,15 @@ It links moving detections across exposures, checks the original images, identif
 
 ---
 
-### Historical results and timestamp revalidation
+### Research status
 
-Earlier Parallax runs interpreted Pan-STARRS1 DR2 catalogue and warp timestamps in International Atomic Time (TAI) as UTC. The affected epochs were 34 or 35 seconds late, depending on the observation date. This can affect comparisons with predicted positions, asteroid identifications and orbit fits. ZTF and MPC observations already expressed in UTC did not require this correction. See the [MAST timing FAQ](https://outerspace.stsci.edu/pages/viewpage.action?pageId=442401391).
-
-The table records the **historical production snapshot at 10:29 UTC on 12 December 2026**, after the first 32 hours of operation. The classifications and automated checks reflect the original processing.
-
-| Measure | Result |
-|---|---:|
-| Pan-STARRS1 catalogue field-nights searched | 294 (37.0 square degrees) |
-| ZTF image fields searched | 116 (26.2 square degrees) |
-| Known asteroids recovered | 600 (662 tracks) |
-| Rejected linkages | 10,314 |
-| Potential precoveries, automated checks complete | 31 |
-| Credible unidentified candidates | 18 |
-| Confirmed discoveries | 0 |
-
-The historical potential-precovery count covers the 31 entries that had completed the automated checks. The screenshot also includes three entries still awaiting those checks. The historical unidentified candidates were single-night tracks.
-
-**Corrected-time audit.** The frozen audit identified 946 affected Pan-STARRS1 tracklet records and 3,451 measurement entries, including overlapping records. The interim audit snapshot from 13 December 2026 at 00:18 UTC records 162 identity checks with a resolved disposition, 783 pending and one inconclusive. It also records 32 orbit-consistent potential-precovery refits, of which four could not discriminate against displaced controls. These figures describe separate checks on the audited records. The demo and historical snapshot retain earlier results. No discoveries have been confirmed.
+Historical Pan-STARRS1 results are undergoing revalidation after a TAI-to-UTC timing correction. No discoveries have been confirmed. See the [full historical results and timing audit](docs/validation.md).
 
 ---
 
 ### Performance
 
-These historical benchmarks used the original Pan-STARRS1 time interpretation. The ephemeris-based labels and recovery rates await a corrected-time benchmark.
-
-Catalogue-first and image-first searches were compared on the same 11 Pan-STARRS1 field-nights containing 12 reference asteroids.
-
-| Measure | Catalogue-first | Image-first |
-|---|---:|---:|
-| Median data downloaded per field-night | 1.1 MB | 201 MB |
-| Median processing time per field-night | 4.3 s | 179 s |
-| Reference asteroids recovered | 6 of 12 | 2 of 12 |
-
-The reported medians correspond to approximately 99.5% less data and 97.6% less processing time for catalogue-first searching. The image-first medians use only the five uncached field-nights, so these are indicative comparisons rather than matched per-field speedups. The small sample and masked image cutouts also limit conclusions about relative detection sensitivity.
-
-On a held-out benchmark of 37 field-nights, the catalogue search recovered 60 of 87 reference asteroids (69%), including 39 of 49 brighter than magnitude 21 (80%).
-
-<details>
-<summary><b>Benchmark details</b></summary>
-
-The 77 successfully processed benchmark field-nights were split by sky position into 40 tuning fields and 37 held-out fields. Settings were chosen on the tuning set; the held-out set was evaluated once. Reference asteroids were selected using SkyBoT positions known to within 5 arcseconds and catalogue detections at three or more predicted epochs.
-
-| Held-out set | Recovered |
-|---|---:|
-| All reference asteroids | 60 of 87 (69%) |
-| Brighter than magnitude 21 | 39 of 49 (80%) |
-| Magnitude 21 to 22 | 21 of 32 (66%) |
-| Fainter than magnitude 22 | 0 of 6 |
-| Slow-moving (below 6 arcseconds per hour) | 4 of 9 |
-
-Of the 77 retained tracks, 62 (81%) matched known asteroids. The held-out set required 365 MB of data and 22 minutes of processing. Three additional field-nights failed due to archive timeouts. The sample contains no fast-moving near-Earth objects, so that search profile remains unbenchmarked.
-
-</details>
+The standalone production installation runs within one CPU core and 1 GB of memory. Historical detection benchmarks require corrected-time revalidation; see [benchmark results and limitations](docs/benchmarks.md).
 
 ---
 
