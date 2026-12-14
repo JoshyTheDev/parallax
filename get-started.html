@@ -11,7 +11,7 @@
 
 <section id="installation"><h2>2. Installation</h2>
 <p>Installation creates a virtual environment inside the example folder and installs the pinned packages there. It needs no administrator rights and changes nothing outside the folder.</p>
-<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="install-cmd">Copy</button></div><pre><code id="install-cmd">git clone --branch v0.1.0 https://github.com/JoshyTheDev/parallax.git
+<div class="gs-term"><div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="install-cmd">Copy</button></div><pre><code id="install-cmd">git clone --depth 1 --single-branch --branch v0.1.0 https://github.com/JoshyTheDev/parallax.git
 cd parallax/examples/asteroid-detection
 python3 -m venv .venv
 . .venv/bin/activate

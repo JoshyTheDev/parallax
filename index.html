@@ -90,7 +90,7 @@
     <div>
       <div class="gs-term">
         <div class="gs-term-head"><span>Terminal</span><span class="sr-only gs-live" role="status" aria-live="polite"></span><button type="button" class="copy" data-copy="qs-cmd">Copy</button></div>
-        <pre><code id="qs-cmd">git clone --branch v0.1.0 https://github.com/JoshyTheDev/parallax.git
+        <pre><code id="qs-cmd">git clone --depth 1 --single-branch --branch v0.1.0 https://github.com/JoshyTheDev/parallax.git
 cd parallax/examples/asteroid-detection
 python3 -m venv .venv &amp;&amp; . .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -99,7 +99,7 @@ python -m asteroid_detection run outputs/synthetic --out outputs/synthetic_run \
     --known outputs/synthetic/truth_ephemeris.csv \
     --known-name "SYNTHETIC source"</code></pre>
       </div>
-      <p class="gs-term-note">Needs git, Python 3.12 or 3.13, and internet access for the download. The synthetic data is generated locally and is labelled as not an astronomical observation. Linux verified; see the <a href="get-started.html">installation guide</a> for other systems.</p>
+      <p class="gs-term-note">Needs git, Python 3.12 or 3.13, and internet access for the download. The synthetic data is generated locally and is labelled as not an astronomical observation. Verified on Linux only for this release. macOS and Windows have not been tested; see the <a href="get-started.html">installation guide</a>.</p>
     </div>
   </section>
 </main>
