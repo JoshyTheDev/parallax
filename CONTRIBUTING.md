@@ -11,11 +11,11 @@ The code in [examples/asteroid-detection](examples/asteroid-detection/README.md)
 ```bash
 cd examples/asteroid-detection
 pip install -r requirements-dev.txt
-python -m pytest
 python -m pyflakes asteroid_detection tests scripts
+python -m pytest -rs
 ```
 
-The tests use only synthetic data and need no network access. Keep the output labels honest: anything simulated must say so, and a moving-object candidate must not be described as a discovery.
+The full list of checks, including the synthetic run, is in the [example README](examples/asteroid-detection/README.md#tests-and-checks). Pull requests to `main` run the same checks automatically; they need no secrets and no network access to survey archives. Keep the output labels honest: anything simulated must say so, and a moving-object candidate must not be described as a discovery.
 
 ## Reporting a scientific inaccuracy
 

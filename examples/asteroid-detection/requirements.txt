@@ -1,5 +1,5 @@
 # Runtime dependencies, pinned to the versions used to produce the documented outputs.
-# Requires Python 3.11 or newer (tested with Python 3.13.5). No network access is needed to run the tests.
+# Requires Python 3.12 or newer (numpy 2.5.5 has no 3.11 wheels; tested with Python 3.13.5). No network access is needed to run the tests.
 astropy==8.0.3
 numpy==2.5.5
 pillow==13.0.0

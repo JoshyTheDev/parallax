@@ -9,6 +9,10 @@
   Autonomous asteroid detection and recovery from archival telescope imagery.
 </p>
 
+<p align="center">
+  <a href="https://github.com/JoshyTheDev/parallax/actions/workflows/validate-public.yml"><img alt="Validate public code and documentation" src="https://github.com/JoshyTheDev/parallax/actions/workflows/validate-public.yml/badge.svg?branch=main"></a>
+</p>
+
 > [!NOTE]
 > **Parallax is an ongoing research project.** This repository hosts the project overview and public demo. The application source code is currently private, with no scheduled release date.
 

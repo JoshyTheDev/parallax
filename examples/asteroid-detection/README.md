@@ -44,7 +44,7 @@ The offset analysis, the T002 check and the control-statistics limits are in
 
 ## Install
 
-Requires Python 3.11 or newer. Tested with Python 3.13 on Linux.
+Requires Python 3.12 or newer (numpy 2.5.5 publishes wheels for 3.12 and 3.13). Tested with Python 3.13 on Linux.
 
 ```bash
 cd examples/asteroid-detection
@@ -143,17 +143,37 @@ read as masks for the image and are not treated as exposures.
 `--min-exposures 3` gives more tracklets, but the controls show that chance alignments are common at that
 setting. See [docs/INVESTIGATION.md](docs/INVESTIGATION.md#chance-alignment-controls).
 
-## Tests
+## Tests and checks
 
 ```bash
-python -m pytest
+python -m pip install -r requirements-dev.txt
+python -m pyflakes asteroid_detection tests scripts
+python -m pytest -rs
+python -m asteroid_detection synth --out outputs/synthetic
+python -m asteroid_detection run outputs/synthetic --out outputs/synthetic_run \
+    --known outputs/synthetic/truth_ephemeris.csv --known-name "SYNTHETIC source"
+python scripts/check_expected_results.py synthetic outputs/synthetic_run --truth outputs/synthetic/truth.json
 ```
 
 The suite contains 22 tests. It covers WCS projection, registration, detection accuracy on simulated
 sources, linking, screening, time handling, mask flags, the command-line interface and an end-to-end run
 on synthetic data with a known answer. When the cutouts are present it also checks the pixel checksums,
 the header metadata, the WCS centring, the 764647 recovery and the mask-based validation labels.
-Tests that need the downloaded cutouts are skipped when they are missing.
+Tests that need the downloaded cutouts are skipped when they are missing (`-rs` lists each skip).
+
+The last command checks the synthetic run against the truth it generated. The same checks run on every
+pull request to `main` in `.github/workflows/validate-public.yml`, together with Markdown link checking.
+They need no network access and no survey data.
+
+**Routine checks and real-data reproduction are different.** The routine checks above are automated
+software tests. They confirm that the code runs and that the synthetic answer is recovered. They do not
+reproduce the scientific result on the survey data. The full reproduction downloads the four Pan-STARRS1
+cutouts and masks, verifies them, runs the six real-data tests and the documented 764647 run, and checks
+the counts against the values in this README. It is in `.github/workflows/real-data-reproduction.yml` and
+is started by hand from the Actions tab, because it depends on the STScI cutout service being available.
+Locally, run `python scripts/download_ps1_example.py` and then the commands in
+[Run the real-data demonstration](#run-the-real-data-demonstration), followed by
+`python scripts/check_expected_results.py ps1-764647 outputs/ps1_764647`.
 
 ## Validation and limits
 
