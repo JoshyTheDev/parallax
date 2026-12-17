@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def sitemap_paths(base: str) -> list[str]:
     urls = re.findall(r"<loc>([^<]+)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
-    prefix = "https://joshythedev.github.io/parallax/"
+    prefix = "https://prllx.space/"
     return [base + u[len(prefix):] for u in urls if u.startswith(prefix)]
 
 
