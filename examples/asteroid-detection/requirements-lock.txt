@@ -10,5 +10,5 @@ pyerfa==2.0.1.5
 pyflakes==4.1.0
 Pygments==2.21.0
 pytest==9.2.0
-PyYAML==6.0.4
+PyYAML==6.0.5
 tzdata==2026.6
